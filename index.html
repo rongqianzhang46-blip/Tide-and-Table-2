@@ -4,19 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    // Restore pagination and refresh directly to the menu, without a scrolling animation.
+    // Keep paginated and menu-anchored home visits at the top after navigation or refresh.
     if(new URLSearchParams(window.location.search).has('page') || window.location.hash==='#menu'){
       window.history.scrollRestoration='manual';
       if(window.location.hash)window.history.replaceState(null,'',window.location.pathname+window.location.search);
-      const restoreMenu=()=>{
-        const menu=document.getElementById('menu');
-        if(!menu)return;
-        const header=document.querySelector('.mobile-header');
-        const offset=header && window.getComputedStyle(header).display!=='none' ? header.getBoundingClientRect().height+16 : 0;
-        window.scrollTo({top:Math.max(0,menu.getBoundingClientRect().top+window.scrollY-offset),left:0,behavior:'instant'});
-      };
-      window.addEventListener('load',restoreMenu);
-      window.addEventListener('pageshow',restoreMenu);
+      const restoreHome=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
+      window.addEventListener('load',restoreHome);
+      window.addEventListener('pageshow',restoreHome);
     }
   </script>
   <meta name="theme-color" content="#164b69">

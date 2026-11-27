@@ -560,8 +560,8 @@ Tide & Table — Phase II
    下拉選單統一尺寸與本機 SVG 箭頭，沿用原有 CSP，沒有放寬安全設定。
    登入、登出、Session 與 CSRF 後端權限檢查沿用原本實作。
 
-   首頁：依本次最新要求，帶 page 參數的重新整理／換頁直接定位菜單開頭，
-   手機預留固定導覽高度，沒有從舊位置平滑向上捲動；首次純首頁仍由 Home 開始。
+   首頁：帶 page 參數的重新整理／換頁回到整頁頂端；網址含 #menu 時重新整理也回到頂端，
+   不再停在菜單區。分類、搜尋、排序及頁碼仍保留；首次純首頁維持由 Home 開始。
    既有分類、搜尋、排序、每頁六道、購物車及優惠碼保留。
 
    修改檔案：
@@ -591,7 +591,7 @@ Tide & Table — Phase II
    整合測試使用獨立暫存資料並自動清理；沒有清除正式購物車、資料或修改連接埠。
 
    手動驗證：
-   1. 開啟 http://localhost:8890/index.html?page=2，確認停在菜單，第 2 頁被選取。
+   1. 開啟 http://localhost:8890/index.html?page=2，確認停在整頁頂端且第 2 頁被選取。
    2. 在購物車 Review Order 查看套用折扣後的 Order total，確認無小數點。
    3. 開啟 http://localhost:8890/admin/center.php，登入後選 Orders，測試狀態及搜尋。
    4. 在手機寬度按右上角選單，確認 View Website 與 Log out 為明確按鈕。
