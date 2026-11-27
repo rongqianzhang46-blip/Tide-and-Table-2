@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/navigation.php';
 
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -127,13 +128,10 @@ function page_header(string $title): void
     ?>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($title) ?> — Tide &amp; Table</title><link rel="icon" href="../images/tide-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="admin.css?v=75b909cba537"><script src="admin.js?v=c3947018819a" defer></script></head>
+<title>Admin Center — <?= e($title) ?> — Tide &amp; Table</title><link rel="icon" href="../images/tide-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="admin.css?v=48dbd8253975"><link rel="stylesheet" href="center.css?v=<?= substr(hash_file('sha256', __DIR__ . '/center.css'), 0, 12) ?>"><script src="admin.js?v=c3947018819a" defer></script></head>
 <body class="admin-page"><a class="skip-link" href="#admin-main">Skip to content</a>
-<header class="admin-header"><a class="admin-brand" href="index.php"><img src="../images/tide-mark.svg" alt="" width="42" height="42"><span>Tide &amp; Table<small>MENU MANAGEMENT</small></span></a>
-<nav aria-label="Admin navigation"><a href="../index.html">View website ↗</a><a href="center.php">Service Center</a>
-<?php if (!empty($_SESSION['admin_id'])): ?><a href="index.php">Dashboard</a><a href="orders.php">Orders</a><a href="reviews.php">Reviews</a><form action="logout.php" method="post"><?php csrf_input(); ?><button class="button secondary" type="submit">Log out</button></form><?php endif; ?>
-</nav></header><main id="admin-main" class="admin-main">
+<?= admin_navigation() ?><main id="admin-main" class="admin-main">
 <?php
 }
 

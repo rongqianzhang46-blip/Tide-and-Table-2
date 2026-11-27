@@ -283,3 +283,223 @@ Tide & Table — Phase II
    本次完整回歸測試：35 / 35 通過（HTTP、PHP 服務與模擬 DOM）。
    PHP / JavaScript 語法檢查通過；正式資料表逐列校驗與開發前一致。
    視覺與真實裝置驗收仍依本節所列限制，尚未標示完成。
+
+   2026/11/27 寶箱視覺修訂：
+   修改 index.html、mystery-box.css、readme.txt。
+   改為深海青綠箱身、香檳金邊框、鉚釘、珍珠鎖與貝殼內襯。
+   開啟／關閉使用兩個完整 SVG 箱蓋造型與 2D 過場，移除造成箱蓋壓扁的 rotateX。
+   插畫保留完整視野，只有粒子容器裁切；開啟及關閉插畫已個別渲染檢查。
+   調整區塊留白、細線圓環、餐點卡片比例與標題焦點樣式；按鈕鍵盤焦點仍保留。
+   CSS 版本雜湊已更新，避免載入舊樣式。抽選 API、購物車、優惠及資料庫均未修改。
+   修訂後完整回歸測試 35 / 35 通過；SVG XML、重複 ID、樣式版本檢查通過。
+   Browser 連線仍受環境錯誤阻擋，375 / 1024 / 1366px 整頁視覺及動畫尚未實機驗收。
+
+   箱蓋顯示修正：改成單一、持續可見的 SVG 箱蓋，透過原生路徑切換開啟與關閉輪廓。
+   移除兩個箱蓋之間的透明交替；箱緣置於箱蓋後方，避免遮蓋關閉輪廓。
+   更新 index.html、mystery-box.css、mystery-box.js、tests/mystery-ui.test.cjs、readme.txt。
+   互動測試包含首次開啟、關閉重抽與再次開啟時的實際 SVG 路徑驗證；3 / 3 通過。
+   本機 Apache 首頁、資源及餐點 API 檢查 7 / 7 通過；真實瀏覽器視覺驗收仍未完成。
+
+   寶箱分段揭曉：打開後先在箱子上方浮出抽中餐點名稱，停留約 1.7 秒，再顯示照片結果卡片。
+   名稱與照片都使用同一份伺服器抽選結果；文字使用 textContent，預先載入照片。
+   重抽及錯誤時清除預告；整個揭曉期間鎖定重複操作；減少動態效果設定會直接呈現結果。
+   修改 index.html、mystery-box.js、mystery-box.css、tests/mystery-ui.test.cjs、readme.txt。
+
+17. 餐點整頁分頁（2026/11/27）
+   入口保留 index.html，例如：http://localhost:8890/index.html?page=2
+   網址參數：page、category、q（亦接受 search）、sort。
+   sort 支援 default / top_rated / most_reviewed；搜尋比對名稱、介紹、分類、note。
+   現有餐點區沒有搜尋輸入框，本次不更改版面；搜尋條件可由網址帶入並保留。
+   PHP 讀取 MySQL 可供應餐點後，先分類／搜尋／排序，再切分每頁最多 6 筆。
+   現有正式可供應餐點 20 道，共 4 頁，最後一頁 2 道；不需要資料庫結構變更或匯入。
+   超出末頁自動夾至最後有效頁，非法／負數頁碼回第 1 頁，沒有符合餐點時顯示空狀態。
+   頁碼、Previous、Next 都使用完整文件導航；URL 保留分類、搜尋與排序，移除錨點。
+   首頁載入 page 參數時關閉瀏覽器捲動位置還原，以 instant 回到頁首，沒有分頁滑動動畫。
+   分類、排序切換沿用原本局部更新，改由 PHP 回傳第 1 頁，並同步網址供重新整理使用。
+   過期的同時發出請求不會覆蓋最新選擇；評論更新也重新取得伺服器分頁順序。
+   api/foods.php 沒有 page 參數時仍提供完整餐點清單，供既有購物車與其他功能使用。
+
+   購物車：原有 localStorage 餐點 ID／數量保存不變，補上 tide-table-coupon-v1 優惠碼保存。
+   前台換頁、重新整理與回到購物車可保留優惠碼；結帳仍由 PHP 驗證折扣，成功送出才清除。
+   不將顧客姓名、電話、地址或私密評論連結存入 localStorage。
+   瀏覽器封鎖儲存空間時沿用記憶體備援，跨文件保存仍需要瀏覽器允許 localStorage。
+   分頁按鈕原有色系、大小與樣式保留，只允許頁碼過多時換行，避免窄螢幕溢出。
+
+   新增：config/menu.php、tests/menu-pagination.test.cjs、tests/menu-ui.test.cjs。
+   修改：api/foods.php、script.js、index.html、cart.js、style.css、cart.html、review.html、
+         tests/cart-store.test.cjs、tests/review-ui.test.cjs、readme.txt。
+   cart.html / review.html 只更新 cart.js 資源版本；原首頁分頁模擬測試移至 menu-ui.test.cjs。
+   檢查 PHP／JavaScript 語法、部署資源版本；完整測試 40 / 40 通過：
+     /usr/local/bin/node --test --test-concurrency=1 tests/*.test.cjs
+   PHP 測試覆蓋 41 筆及動態增減、空結果、頁碼上下界、分類搜尋、未四捨五入的評分排序。
+   HTTP 測試遍歷正式菜單全部分頁，確認無重複或遺漏，完整餐點 API 仍正常。
+   模擬 DOM 驗證整頁導航網址、目前頁碼、箭頭停用、頁首 instant 行為、分類排序切換、
+   購物車數量與優惠碼跨文件保存。既有後台、訂單、評論、寶箱回歸測試全部通過。
+   Browser 連線仍受環境錯誤阻擋，375 / 1024 / 1366px 的實際瀏覽器視覺尚未驗收。
+
+   手動驗收：
+   1. 開啟 index.html?page=2，應顯示網頁最上方，Our menu 的第 2 頁呈現第 7–12 筆。
+   2. 在餐點區點任意頁碼或箭頭，確認整頁重新載入、網址頁碼改變，並回到頁首。
+   3. 選分類及排序後切頁，再重新整理，確認同一設定保留。
+   4. 購物車加入餐點並輸入 OCEAN10，返回首頁切頁，再回購物車確認數量及優惠碼保留。
+   5. 以 375 / 1024 / 1366px 分別操作，檢查分頁換行與畫面無水平溢出。
+
+18. 加入購物車通知與浮動圖示（2026/11/27）
+   首頁右下角入口改成海軍藍購物車 SVG 圖示，珊瑚色徽章顯示總份數。
+   無障礙名稱與 title 也會同步數量，仍連到 admin/center.php?tab=cart。
+   餐點列表、Ocean Favorites、Ocean Mystery Box 都由 TideCart.add(id,name) 顯示共用通知。
+   通知固定在圖示上方，顯示餐點名稱及加入成功訊息；4 秒自動關閉，也可手動關閉。
+   連續加入會更新訊息並重新計時；達 99 份上限時顯示警告，不顯示成功或增加數量。
+   所有動態餐點文字均使用 textContent，保留既有購物車、優惠碼及結帳行為。
+   通知在窄螢幕限制寬度並換行，考慮底部安全區域，支援減少動態效果設定。
+   修改 index.html、cart.js、cart.css、script.js、reviews.js、mystery-box.js、readme.txt。
+   cart.html / review.html 同步更新 JS / CSS 資源版本；新增 tests/cart-feedback.test.cjs。
+   完整回歸 42 / 42 通過，JavaScript 語法及所有變更資源版本檢查通過。
+   通知測試涵蓋成功、文字安全、重複加入、計時重設、自動／手動關閉、徽章與失敗提示。
+   Browser 環境連線問題仍未解除，因此尚未執行真實瀏覽器視覺驗收。
+
+19. 後台訂單狀態色彩標籤（2026/11/27）
+   Completed：綠色；Cancelled：紅色；Received：藍色。
+   訂單列表、明細頁的目前狀態及配送資訊使用相同標籤，保留英文文字與色點。
+   修改 admin/orders.php、admin/admin.css、admin/bootstrap.php（樣式資源版本）。
+   狀態更新、權限與 CSRF 邏輯不變；PHP 語法檢查通過。
+   後台中心與訂單測試以 --test-concurrency=1 依序執行，避免暫存測試資料互相干擾。
+
+20. 前台餐點卡片可讀性（2026/11/27）
+   文案實際來源：MySQL foods.description 與 foods.note，經 api/foods.php 提供前台。
+   已逐道精簡現有 20 道餐點：介紹 17–20 個英文單字，學生情境文案 5–8 個字。
+   沒有省略號、截斷、line-clamp 或固定文字高度裁切；名稱、照片、價格與分類保留。
+   已直接更新本機資料庫，不需要再次手動匯入。
+   更新前完整 foods 資料備份：/private/tmp/tide-menu-copy-before.json。
+   修改前程式備份：/private/tmp/tide-cards-before/。
+
+   database.sql 的二十道種子文案及更新區段已同步；重新匯入亦會更新既有餐點的兩個文案欄位。
+   menu_copy_update.sql 提供只更新文案的獨立版本，按 ID 加名稱比對，保留其他欄位及其他餐點。
+   其他組員已有資料庫時：phpMyAdmin 選 tide_and_table → Import → 選 menu_copy_update.sql → Go。
+   初次建立可匯入更新後 database.sql；餐點圖片仍須與專案 images 資料夾一起交付。
+
+   適用首頁餐點列表、Ocean Favorites 與寶箱結果卡片：
+   名稱 28px；價格 22px；介紹 18px / 1.6 行高；學生文案 18px / 1.6、粗體、保留紅色。
+   評論數量與 View Reviews 16px；分類 14px；介紹灰色加深至 #4b6066。
+   手機不再覆寫成小字，介紹與學生文案同樣維持 18px。
+   卡片內容使用直向 flex 與可伸展空間，學生文案預留兩行的最小高度並自然增高。
+   同列 Grid 卡片等高，分隔線、學生文案及 Add to Cart 盡可能對齊；按鈕至少 48px 高。
+   長名稱、介紹與學生文案可自然換行；標題／價格不足寬度時分行，不裁切文字。
+   人氣餐點也呈現相同資料的分類、短介紹與學生文案；寶箱同步呈現學生文案。
+   優先修改既有 CSS 規則，清除原本針對卡片的小字覆寫，沒有追加一套重複的卡片覆蓋樣式。
+   比對備份確認非卡片 CSS 規則、宣告值及套用順序保留。
+
+   修改檔案：database.sql、menu_copy_update.sql、style.css、reviews.css、mystery-box.css、
+   cart.css、script.js、reviews.js、mystery-box.js、index.html、cart.html、review.html、readme.txt。
+   cart.html / review.html 只有共用資源版本更新。
+   新增測試：tests/menu-copy.test.cjs、tests/menu-copy-service.php。
+   文案測試核對字數、完整 API / SQL 內容，並以連線專屬 TEMPORARY TABLE 測試重複更新、
+   其他欄位保留、非目標餐點保留、相同 ID 已改名的餐點不被覆寫；測試不修改正式 foods。
+   寫入本機 MySQL 使用交易，並驗證除 description / note / 自動 updated_at 外的所有欄位不變。
+   Browser 連線仍受環境錯誤阻擋，375 / 1024 / 1366px 整頁視覺與不同瀏覽器尚未實際驗收。
+   本次完整回歸 44 / 44 通過（PHP/MySQL、HTTP 與模擬 DOM）；JavaScript / PHP 語法檢查通過。
+   已驗證購物車與通知、優惠碼、結帳訂單、評論、排序篩選分頁、管理員及寶箱既有功能。
+
+21. 前後台導覽分離（2026/11/27；取代先前混合 Service Center 的導覽方式）
+   前台首頁：http://localhost:8890/index.html
+   顧客購物車：http://localhost:8890/cart.html
+   管理員入口：http://localhost:8890/admin/center.php
+   管理員登入沿用 president / dsz524。
+   登入後三個管理分頁：Dashboard、Orders、Reviews；頁首另有 View Website、Log out。
+   Logo 下方統一 ADMIN CENTER，直接 PHP 頁面及 center.php 分頁均共用 admin/navigation.php。
+   登入前只顯示登入介面及 View Website，不顯示管理分頁。
+
+   所有後台頁面移除 Cart、購物車數量、購物車 JS、顧客結帳表單。
+   舊 admin/center.php?tab=cart 只以 303 導向 ../cart.html，不在管理端渲染購物車。
+   首頁浮動購物車、購物車頁及評論頁的顧客連結改為前台 cart.html。
+   cart.js 移除舊的後台內嵌路徑處理；API、圖片與私人評論網址直接使用前台路徑。
+   localStorage 的購物車、數量及優惠碼儲存鍵不變，也沒有執行任何清除操作。
+   管理員登出只銷毀 tide_admin Session 及其 cookie，顧客 tide_guest Session 與購物車保留。
+   Dashboard、餐點管理、Orders、Reviews 及所有管理寫入操作沿用 PHP require_admin() 驗證。
+   登出後直接存取後台網址會導回登入頁；登出及管理寫入仍需要 POST 與 CSRF。
+
+   共用 center.css：三個管理分頁等寬，手機版亦維持三欄；頁首可換行。
+   保留海洋漸層、字型、色系與原有管理頁內容，沒有用 CSS 隱藏顧客功能。
+   Browser 環境連線問題仍未解除，375 / 1024 / 1366px 的真實瀏覽器視覺尚未驗收。
+
+   新增 admin/navigation.php。
+   修改 admin/bootstrap.php、admin/center.php、admin/center.css、cart.js、index.html、cart.html、
+   review.html、tests/center.test.cjs、tests/cart-ui.test.cjs、tests/cart-feedback.test.cjs、readme.txt。
+   tests/center.test.cjs 檢查登入／登出、原始及統一後台網址、唯一共用頁首、三個管理分頁、
+   正確當前頁、移除購物車載入與表單、舊網址轉向前台、評論篩選及管理 CSRF。
+   訂單明細測試從現有訂單列表取得編號，不假設舊訂單 1 仍存在。
+   變更前後台程式備份：/private/tmp/tide-admin-navigation-before/。
+   本次完整回歸 44 / 44 通過（HTTP、PHP/MySQL、模擬 DOM）。PHP / JavaScript 語法及前台資源版本檢查通過。
+
+22. 卡片比例再平衡（2026/11/27，依最新畫面回饋調整第 20 節字級）
+   名稱 24px、價格 18px、介紹及學生文案 16px、評論 14px、分類 12px。
+   照片高度依尺寸調整為 180–200px，縮小內距及按鈕高度，保留文字自然換行與底部對齊。
+   首頁列表、人氣餐點及寶箱結果同步調整；精簡文案、資料庫、分頁及配送說明保持原設定。
+   修改 style.css、reviews.css、mystery-box.css、cart.css；index.html、cart.html、review.html 更新資源版本。
+   菜單、評論及寶箱模擬互動回歸 11 / 11 通過；CSS 解析通過，真實瀏覽器視覺仍未驗收。
+
+23. 已確認示意圖的餐點卡片實作（2026/11/27）
+   名稱改成完整寬度，價格獨立在下方，以海軍藍文字取代大型價格膠囊。
+   標題 22px、價格 18px、內文維持 16px，學生文案及底部按鈕維持同列對齊。
+   評論以小型海星、4.0 (1 review) 或 No reviews yet、View Reviews 緊湊排列。
+   正常卡片寬度可排成一列，空間不足仍自然換行，沒有裁切或省略文字。
+   海星的精確評分及評論按鈕互動保留，詳細評論視窗的海星尺寸不變。
+   原本實際餐點照片改為內縮 10px 的圓角照片，桌面 170px、手機 185px 高。
+   首頁列表與人氣餐點統一比例；不使用生成示意圖的照片、不改文案或 MySQL 資料。
+   修改 style.css、reviews.css、cart.css、reviews.js、index.html、cart.html、review.html、
+   tests/review-ui.test.cjs（配合顯示格式更新既有評分斷言）、readme.txt。
+   index.html / cart.html / review.html 僅同步變更資源版本。
+   CSS 解析、JavaScript 語法與所有資源版本檢查通過。
+   Browser 環境連線問題仍存在，三種尺寸的真實瀏覽器視覺尚未驗收。
+   變更前卡片樣式備份：/private/tmp/tide-approved-card-layout-before/。
+
+24. 菜單區與全站比例統一（2026/11/27，依最新回饋調整）
+   桌面卡片照片 150px、名稱 20px、紅底價格 16px、介紹及學生文案 14px。
+   縮減卡片內距、評論及按鈕比例，保留名稱／價格分行、文案自然換行與底部對齊。
+   手機照片 180px、名稱 22px，介紹及學生文案仍為 16px，按鈕至少 44px 高。
+   同步首頁列表及人氣餐點；照片、文案、資料庫、導覽、配送提示與分頁不變。
+   修改 style.css、reviews.css、cart.css；index.html、cart.html、review.html 更新資源版本。
+   既有菜單／評論模擬互動測試 8 / 8 通過；真實瀏覽器視覺仍未驗收。
+
+25. 餐點卡片文字 1.25 倍（2026/11/27，依最新指定倍率）
+   在第 24 節緊湊比例上，將菜單／人氣卡片字級乘 1.25；評分海星同步依文字比例調整。
+   桌面：名稱 25px、價格 20px、介紹與學生文案 17.5px；手機原有字級同樣乘 1.25。
+   照片高度、卡片內距、間距、價格紅底、資料及互動不變，內容自然換行、卡片高度隨內容增長。
+   修改 style.css、reviews.css、cart.css、index.html、cart.html、review.html、readme.txt。
+
+26. 全站內容對齊與菜單資訊重排（2026/11/27，取代先前逐次等比例調字級設定）
+   依目前收到的完整規格實作；第 4 點原訊息在「字體大小、粗細」處結束，尚無後續補充。
+   沿用原字型、照片、海洋配色、餐點資料及管理功能，不修改 MySQL 或 SQL。
+
+   版面：--content-width:1200px；左右內距以主內容區剩餘空間計算，考慮固定側欄。
+   --section-inset 統一 Hero、各 section、topline 及頁尾的左右對齊，區塊背景仍滿版。
+   區塊一般上下留白 64px，手機 48px。Filter 與 Sort by 放入同一個可換行的工具列。
+   寶箱移除原本 1000px / 880px 的獨立內容限制，與菜單使用相同內容邊界。
+   桌面三欄、平板兩欄、手機單欄；CSS 斷點核對 375px 單欄、1024px / 1366px 三欄。
+
+   菜單與 Ocean Favorites 卡片資訊：
+   1) 原照片與放大按鈕；統一 16:9、object-fit:cover，保留放大查看。
+   2) 分類與星級在同一列；星級可點擊開啟評論。
+   3) 名稱 22px Georgia，保留完整名稱並自然換行。
+   4) 介紹桌面 15px、手機 16px，行高 1.65；收合最多三行。
+   5) View Reviews。
+   6) 較小的柔和灰綠標語，取消橘色粗體。
+   7) 底部同列紅底價格與 Add to Cart，空間不足時自然換行。
+   卡片間距 22px、內距 18px、細邊框、柔和圓角與輕陰影。
+   card-bottom 使用可伸展空間對齊，同列卡片隨內容等高；不設定會裁切文字的固定卡片高度。
+
+   Read More：完整介紹文字保留在 DOM；CSS 只限制收合顯示行數，沒有截短或覆寫資料。
+   實際溢出三行才顯示 Read More；展開後可 Read Less，aria-expanded / aria-controls 同步。
+   視窗縮放會重新檢查收合內容；不同區域採獨立描述 ID，避免同餐點同頁重複 ID。
+   分類、評分、介紹、評論連結與價格均使用 HTML 跳脫，沒有把資料庫文字當作程式執行。
+   人氣卡片也可點照片放大，名次標籤改為照片內的小型浮層。
+
+   修改 style.css、reviews.css、cart.css、mystery-box.css、script.js、reviews.js、index.html、
+   cart.html、review.html、tests/review-ui.test.cjs、readme.txt。
+   cart.html / review.html 僅更新共用資源版本；index.html 新增工具列容器並更新版本。
+   新增互動驗證：Read More / Read Less 保留完整文字與字元安全，短文隱藏多餘按鈕、
+   人氣照片放大、評分及 View Reviews 開啟評論。
+   完整回歸 45 / 45 通過（HTTP、PHP/MySQL、模擬 DOM）；追加評論／菜單互動檢查通過。
+   CSS 規則及宣告解析、JavaScript 語法、375 / 1024 / 1366px 欄數套用順序已檢查。
+   Browser 環境連線仍失敗，三種尺寸實際畫面與不同瀏覽器視覺一致性尚未驗收。
+   修改前程式備份：/private/tmp/tide-ui-unification-before/。

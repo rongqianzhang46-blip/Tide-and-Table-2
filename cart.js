@@ -4,6 +4,34 @@ window.TideCart = (() => {
   const key = 'tide-table-cart-v1';
   let memory = [];
   let storageAvailable = true;
+  const couponKey = 'tide-table-coupon-v1';
+  let savedCoupon = '';
+  let notificationTimer;
+  const notification=document.getElementById('cart-toast');
+  function dismissNotification(){
+    if(notification)notification.hidden=true;
+    clearTimeout(notificationTimer);
+  }
+  function notify(message,error=false){
+    if(!notification)return;
+    clearTimeout(notificationTimer);
+    document.getElementById('cart-toast-message').textContent=message;
+    notification.classList.toggle('cart-toast-error',error);
+    notification.hidden=false;
+    notificationTimer=setTimeout(dismissNotification,4000);
+  }
+  document.getElementById('cart-toast-close')?.addEventListener('click',dismissNotification);
+  function coupon(value) {
+    try {
+      if(arguments.length){
+        savedCoupon=String(value).trim().toUpperCase().slice(0,32);
+        savedCoupon ? localStorage.setItem(couponKey,savedCoupon) : localStorage.removeItem(couponKey);
+      }else{
+        savedCoupon=String(localStorage.getItem(couponKey)||'').slice(0,32);
+      }
+    }catch{/* Preserve the in-memory code if browser storage is unavailable. */}
+    return savedCoupon;
+  }
   const normalise = value => {
     if (!Array.isArray(value)) return [];
     const rows = new Map();
@@ -21,6 +49,9 @@ window.TideCart = (() => {
   function badges() {
     const count = items().reduce((sum,item) => sum+item.quantity,0);
     document.querySelectorAll('[data-cart-count]').forEach(node => {node.textContent=String(count);});
+    const floating=document.getElementById('floating-cart');
+    floating?.setAttribute?.('aria-label',`View cart, ${count} ${count===1?'item':'items'}`);
+    floating?.setAttribute?.('title',`View cart (${count})`);
     const note = document.getElementById('cart-storage-note');
     if (note) note.hidden=storageAvailable;
   }
@@ -37,9 +68,11 @@ window.TideCart = (() => {
     if (current.length>100) return false;
     save(current);return true;
   }
-  function add(id) {
+  function add(id,name='Item') {
     const current=items().find(item=>item.id===id);
-    return setQuantity(id,(current?.quantity || 0)+1);
+    const added=setQuantity(id,(current?.quantity || 0)+1);
+    notify(added?`${name} added to your cart.`:current?.quantity===99?'A dish can have up to 99 portions in your cart.':'This dish could not be added. Please check your cart.',!added);
+    return added;
   }
   function complete(ordered) {
     const quantities=new Map(ordered.map(item=>[item.id,item.quantity]));
@@ -47,7 +80,7 @@ window.TideCart = (() => {
   }
   window.addEventListener('storage',event=>{if(event.key===key || event.key===null){badges();window.dispatchEvent(new Event('tidecart:change'));}});
   badges();
-  return {items,add,setQuantity,complete};
+  return {items,add,setQuantity,complete,coupon};
 })();
 
 (() => {
@@ -55,7 +88,7 @@ window.TideCart = (() => {
   if (!list) return;
   const $=id=>document.getElementById(id);
   const cart=window.TideCart;
-  const appRoot=document.getElementById('cart-app-root')?.getAttribute?.('content')==='../'?'../':'';
+  $('coupon-code').value=cart.coupon();
   const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const money=cents=>'NT$'+(cents/100).toLocaleString('en-US',{maximumFractionDigits:2});
   let foods=new Map();
@@ -99,7 +132,7 @@ window.TideCart = (() => {
       const row=document.createElement('article');row.className='cart-item';row.dataset.foodId=String(item.id);
       if (food) {
         const unit=Math.round(food.price*100);subtotal+=unit*item.quantity;
-        row.innerHTML=`<img src="${escape(appRoot+food.image_path)}" alt="${escape(food.name)}" width="120" height="100"><div class="cart-item-copy"><h2>${escape(food.name)}</h2><p>${money(unit)} each</p><div class="quantity-control"><button type="button" data-action="decrease" aria-label="Decrease quantity of ${escape(food.name)}" ${item.quantity===1?'disabled':''}>−</button><span aria-live="polite">${item.quantity}</span><button type="button" data-action="increase" aria-label="Increase quantity of ${escape(food.name)}" ${item.quantity===99?'disabled':''}>+</button></div></div><div class="cart-item-end"><strong>${money(unit*item.quantity)}</strong><button type="button" class="remove-item" data-action="remove" aria-label="Remove ${escape(food.name)}">Remove</button></div>`;
+        row.innerHTML=`<img src="${escape(food.image_path)}" alt="${escape(food.name)}" width="120" height="100"><div class="cart-item-copy"><h2>${escape(food.name)}</h2><p>${money(unit)} each</p><div class="quantity-control"><button type="button" data-action="decrease" aria-label="Decrease quantity of ${escape(food.name)}" ${item.quantity===1?'disabled':''}>−</button><span aria-live="polite">${item.quantity}</span><button type="button" data-action="increase" aria-label="Increase quantity of ${escape(food.name)}" ${item.quantity===99?'disabled':''}>+</button></div></div><div class="cart-item-end"><strong>${money(unit*item.quantity)}</strong><button type="button" class="remove-item" data-action="remove" aria-label="Remove ${escape(food.name)}">Remove</button></div>`;
       } else {
         missing=true;
         row.innerHTML='<div class="cart-item-copy"><h2>Unavailable dish</h2><p>This dish was removed from the menu. Remove it to continue.</p></div><button type="button" class="remove-item" data-action="remove">Remove</button>';
@@ -119,7 +152,7 @@ window.TideCart = (() => {
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),20000);
     try {
-      const response=await fetch(appRoot+route,{method:payload?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:payload?{'Content-Type':'application/json','X-CSRF-Token':session.csrf}:{},body:payload?JSON.stringify(payload):undefined,signal:controller.signal});
+      const response=await fetch(route,{method:payload?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:payload?{'Content-Type':'application/json','X-CSRF-Token':session.csrf}:{},body:payload?JSON.stringify(payload):undefined,signal:controller.signal});
       const data=await response.json();
       if (!response.ok) {
         const error=new Error(data.error||'We could not complete this request. Please try again.');
@@ -155,7 +188,7 @@ window.TideCart = (() => {
     }
   }
   $('cart-retry').addEventListener('click',initialise);
-  $('coupon-code').addEventListener('input',()=>{if(!busy)invalidate();});
+  $('coupon-code').addEventListener('input',()=>{if(!busy){cart.coupon($('coupon-code').value);invalidate();}});
   window.addEventListener('tidecart:change',()=>{if(!busy){status('');render();}});
   $('checkout-form').addEventListener('submit',async event=>{
     event.preventDefault();if(busy || !$('checkout-form').reportValidity())return;
@@ -166,6 +199,7 @@ window.TideCart = (() => {
       if (JSON.stringify(cart.items())!==JSON.stringify(snapshot)) throw new Error('Your cart changed in another tab. Please review it again.');
       data.quote.items.forEach(item=>{const food=foods.get(item.id);if(food){food.price=item.unit_price_cents/100;food.name=item.name;}});
       render();quote=data.quote;reviewedCart=JSON.stringify(snapshot);
+      cart.coupon(quote.coupon_code);
       $('review-lines').replaceChildren();
       quote.items.forEach(item=>{const li=document.createElement('li');li.textContent=`${item.quantity} × ${item.name} — ${money(item.subtotal_cents)}`;$('review-lines').append(li);});
       $('review-totals').innerHTML=totals(quote);
@@ -189,7 +223,7 @@ window.TideCart = (() => {
       cart.complete(order.items);pending(null);quote=null;
       $('order-number').textContent=order.order_number;
       if (order.review_url && /^review\.html#token=[a-f0-9]{64}$/.test(order.review_url)) {
-        const url=new URL(appRoot+order.review_url,location.href).href;
+        const url=new URL(order.review_url,location.href).href;
         $('open-review-link').href=url;$('review-link-value').value=url;
         $('private-review-link').hidden=false;
       }
@@ -198,7 +232,7 @@ window.TideCart = (() => {
       $('confirmation-lines').replaceChildren();
       order.items.forEach(item=>{const li=document.createElement('li');li.textContent=`${item.quantity} × ${item.name} — ${money(item.subtotal_cents)}`;$('confirmation-lines').append(li);});
       $('confirmation-totals').innerHTML=totals(order);
-      $('checkout-form').reset();$('order-confirmation').hidden=false;
+      $('checkout-form').reset();cart.coupon('');$('order-confirmation').hidden=false;
       status('Your order has been received.');
       $('order-confirmation').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
       $('order-number').focus({preventScroll:true});

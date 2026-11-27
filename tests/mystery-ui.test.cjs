@@ -31,6 +31,9 @@ test('Chest locks both opening controls, reveals server result, copies real coup
   await $('mystery-chest').fire('click');await $('mystery-open').fire('click');assert.equal(app.calls.filter(Boolean).length,1);
   app.release();await opening;
   assert.equal($('mystery-result').hidden,false);assert.equal($('mystery-food-name').textContent,'Meal <script>test</script>');assert.equal($('mystery-food-name').querySelector('script'),null);
+  assert.equal($('mystery-peek-name').textContent,$('mystery-food-name').textContent);
+  assert.equal($('mystery-peek-name').querySelector('script'),null);
+  assert.equal($('mystery-peek').hidden,true);
   assert.equal($('mystery-scene').classList.contains('has-reward'),true);assert.equal($('mystery-reward').hidden,false);
   await $('mystery-add').fire('click');assert.deepEqual(app.added,[1]);
   await $('mystery-copy').fire('click');assert.deepEqual(app.copied,['OCEAN10']);
@@ -43,14 +46,27 @@ test('Empty catalog and request failures stay closed and can be retried without 
   await $('mystery-open').fire('click');assert.equal(app.calls.filter(Boolean).length,0);
   app.setCount(1);await $('mystery-refresh').fire('click');assert.equal($('mystery-open').disabled,false);
   app.setFailure(503);await $('mystery-open').fire('click');assert.equal($('mystery-result').hidden,true);assert.equal($('mystery-scene').classList.contains('is-shaking'),false);
+  assert.equal($('mystery-peek').hidden,true);
   const key=app.calls.filter(Boolean)[0].request_key;
   app.setFailure(0);await $('mystery-open').fire('click');assert.equal(app.calls.filter(Boolean)[1].request_key,key);assert.equal($('mystery-result').hidden,false);
   app.setFailure(409);await $('mystery-again').fire('click');assert.equal($('mystery-open').disabled,true);assert.equal($('mystery-refresh').hidden,false);assert.equal($('mystery-result').hidden,true);
 });
 test('Animation progresses from shake to opening to result and blocks clicks during all stages',async()=>{
   const app=screen({reduced:false,manualTimers:true});await tick();const $=id=>app.document.getElementById(id);
+  const lid=$('mystery-lid-face');
+  assert.equal(lid.getAttribute('d'),lid.getAttribute('data-lid-closed'));
   const opening=$('mystery-chest').fire('click');await tick();assert.equal($('mystery-scene').classList.contains('is-shaking'),true);assert.equal($('mystery-result').hidden,true);
   await app.advance();assert.equal($('mystery-scene').classList.contains('is-open'),true);assert.equal($('mystery-result').hidden,true);
+  assert.equal($('mystery-peek').hidden,false);
+  assert.equal($('mystery-peek-name').textContent,'Meal <script>test</script>');
+  assert.equal(lid.getAttribute('d'),lid.getAttribute('data-lid-open'));
   await $('mystery-open').fire('click');assert.equal(app.calls.filter(Boolean).length,1);
   await app.advance();await opening;assert.equal($('mystery-result').hidden,false);assert.equal($('mystery-again').disabled,false);
+  assert.equal($('mystery-peek').hidden,true);
+  assert.equal($('mystery-peek-name').textContent,$('mystery-food-name').textContent);
+  const again=$('mystery-again').fire('click');await tick();
+  assert.equal(lid.getAttribute('d'),lid.getAttribute('data-lid-closed'));
+  assert.equal($('mystery-peek').hidden,true);
+  await app.advance();await app.advance();await app.advance();await again;
+  assert.equal(lid.getAttribute('d'),lid.getAttribute('data-lid-open'));
 });

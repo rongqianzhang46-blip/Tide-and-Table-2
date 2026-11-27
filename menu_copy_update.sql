@@ -1,0 +1,26 @@
+USE tide_and_table;
+SET NAMES utf8mb4;
+-- Refresh only the descriptions and student notes of the twenty current dishes.
+-- Names, IDs, images, prices, categories and availability are preserved.
+START TRANSACTION;
+UPDATE foods SET description='Crispy spiced chicken with fluffy rice, a fried egg, and fresh vegetables, bringing savory flavor and crunch to every bite.', note='Refuel after class with a crispy favorite.' WHERE id=1 AND name='Taiwanese Crispy Fried Chicken Rice';
+UPDATE foods SET description='Chilled buckwheat noodles with seaweed, green onions, wasabi, and savory dipping sauce for a light, refreshing Japanese meal.', note='Cool down between study sessions.' WHERE id=2 AND name='Japanese Cold Soba Noodles';
+UPDATE foods SET description='Creamy gratin baked beneath a golden cheese crust, pairing a crisp topping with a smooth, rich center.', note='Cheesy comfort for your next assignment break.' WHERE id=3 AND name='Golden Baked Cheese Gratin';
+UPDATE foods SET description='Crisp pastry filled with whipped cream and fresh strawberries, finished with powdered sugar for a fruity, creamy dessert.', note='Exams done? Celebrate with something sweet.' WHERE id=4 AND name='Fresh Strawberry Cream Tart';
+UPDATE foods SET description='Thick, chewy udon noodles served on a bamboo tray with savory dipping sauce, highlighting their simple flavor and smooth texture.', note='Take a study break with chewy noodles.' WHERE id=5 AND name='Japanese Udon Noodles';
+UPDATE foods SET description='Tender chicken with fragrant rice, fresh cucumber, and a savory egg, offering the delicate flavors of a Southeast Asian classic.', note='An easy lunch pick for your study group.' WHERE id=6 AND name='Hainanese Chicken Rice';
+UPDATE foods SET description='Iced kumquat lemonade with fresh citrus slices, balancing tangy fruit and gentle sweetness for a bright, refreshing drink.', note='Refresh your afternoon study session.' WHERE id=7 AND name='Refreshing Kumquat Lemonade';
+UPDATE foods SET description='Japanese noodles in rich broth with savory meat, egg, and seaweed, bringing bold flavor and comforting warmth to every bowl.', note='Keep your late study night warm.' WHERE id=8 AND name='Japanese Ramen';
+UPDATE foods SET description='Creamy ice cream with chewy mochi, sweet red beans, and silky grass jelly, combining playful textures and traditional Taiwanese flavors.', note='A sweet little break between classes.' WHERE id=9 AND name='Colorful Ice Cream Delight';
+UPDATE foods SET description='Creamy Basque cheesecake with a caramelized crust and soft center, balancing toasted sugar flavors with smooth, delicate sweetness.', note='Celebrate the week with a creamy slice.' WHERE id=10 AND name='Basque Burnt Cheesecake';
+UPDATE foods SET description='Iced black tea topped with creamy soft serve, blending fragrant tea and milky sweetness as the ice cream melts.', note='Make your study break a little sweeter.' WHERE id=15 AND name='Black Tea Float';
+UPDATE foods SET description='Crisp pizza crust layered with tomato sauce, melted cheese, and savory pepperoni, ready to share with your favorite people.', note='Share a slice on group project night.' WHERE id=16 AND name='Pepperoni Pizza';
+UPDATE foods SET description='Earthy matcha blended with creamy milk and light milk foam, balancing gentle bitterness and smooth sweetness in every chilled sip.', note='Find a calm moment between classes.' WHERE id=17 AND name='Iced Matcha Latte';
+UPDATE foods SET description='Aromatic black tea blended with creamy milk and silky foam, with rich tea flavor and gentle sweetness served over ice.', note='A creamy boost for busy campus days.' WHERE id=18 AND name='Iced Black Tea Latte';
+UPDATE foods SET description='Crispy Japanese fried chicken with a juicy center, served with shredded cabbage and creamy mayonnaise for a savory snack.', note='Crunch through your next study break.' WHERE id=19 AND name='Japanese Fried Chicken (Karaage)';
+UPDATE foods SET description='Silky egg ribbons in savory broth with green onions and shredded seaweed, offering a light, warming addition to your meal.', note='A warm break from your busy schedule.' WHERE id=20 AND name='Egg Drop Soup';
+UPDATE foods SET description='Juicy shrimp and silky scrambled eggs over fluffy rice, combining savory flavor and tender textures in a Hong Kong classic.', note='Fuel up before your next class.' WHERE id=21 AND name='Hong Kong-Style Shrimp and Scrambled Egg Rice';
+UPDATE foods SET description='Soft rice noodles in aromatic broth with tender meat and fresh vegetables, bringing comforting warmth and rich Vietnamese flavors.', note='Warm up after a long campus day.' WHERE id=22 AND name='Vietnamese Rice Noodle Soup (Pho)';
+UPDATE foods SET description='Japanese rice shaped with a lightly torched topping and crispy seaweed, combining fluffy grains, savory flavor, and a smoky finish.', note='A quick bite before your next class.' WHERE id=23 AND name='Japanese Rice Ball (Onigiri)';
+UPDATE foods SET description='Japanese sushi with shrimp, seared salmon, and savory meat over seasoned rice, offering varied flavors and textures for sharing.', note='Make your lunch break a little more exciting.' WHERE id=24 AND name='Assorted Sushi Platter';
+COMMIT;

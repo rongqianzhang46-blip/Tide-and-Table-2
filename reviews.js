@@ -9,10 +9,39 @@ window.OceanReviews=(() => {
     return `<span class="starfish-display" role="img" aria-label="${rating===null?'No rating':(Math.round(value*10)/10).toFixed(1)+' out of 5 starfish'}">${Array.from({length:5},(_,i)=>`<span class="starfish-icon">${star()}<span class="starfish-fill" style="width:${Math.max(0,Math.min(1,value-i))*100}%">${star()}</span></span>`).join('')}</span>`;
   }
   const ratingLabel=food=>(Math.floor((Number(food.rating_sum)*20+Number(food.review_count))/(2*Number(food.review_count)))/10).toFixed(1);
-  function summary(food) {
+  function rating(food) {
     const count=Number(food.review_count)||0;
-    return `<button class="review-summary" type="button" aria-label="View reviews for ${esc(food.name)}">${stars(count?food.average_rating:null)}<span>${count?ratingLabel(food)+' / 5 ('+count+' '+(count===1?'review':'reviews')+')':'No reviews yet'}</span><span class="view-reviews-label">View Reviews ↗</span></button>`;
+    const label=count?`${ratingLabel(food)} out of 5, ${count} ${count===1?'review':'reviews'}`:'No reviews yet';
+    return `<button class="card-rating" type="button" aria-label="View reviews for ${esc(food.name)}: ${esc(label)}" title="${esc(label)}">${stars(count?food.average_rating:null)}<span>${count?ratingLabel(food)+' ('+count+')':'New'}</span></button>`;
   }
+  function summary(food) {
+    return `<button class="review-summary" type="button" aria-label="View reviews for ${esc(food.name)}"><span class="view-reviews-label">View Reviews ↗</span></button>`;
+  }
+  function description(food,prefix='menu') {
+    const id=`${prefix}-description-${food.id}`;
+    return `<div class="card-description"><p id="${esc(id)}" class="food-description">${esc(food.description)}</p><button class="description-toggle" type="button" aria-expanded="false" aria-controls="${esc(id)}" hidden>Read More</button></div>`;
+  }
+  function measureDescription(block) {
+    const button=block.querySelector('.description-toggle');
+    if(!button || button.getAttribute('aria-expanded')==='true')return;
+    const paragraph=block.querySelector('.food-description');
+    button.hidden=!(paragraph.scrollHeight>paragraph.clientHeight+1);
+  }
+  function bindDescription(card) {
+    const block=card.querySelector('.card-description');if(!block)return;
+    const button=block.querySelector('.description-toggle');
+    button.addEventListener('click',()=>{
+      const expanded=button.getAttribute('aria-expanded')!=='true';
+      block.classList.toggle('is-expanded',expanded);
+      button.setAttribute('aria-expanded',String(expanded));
+      button.textContent=expanded?'Read Less':'Read More';
+      if(!expanded)measureDescription(block);
+    });
+    if(window.requestAnimationFrame)window.requestAnimationFrame(()=>measureDescription(block));else measureDescription(block);
+  }
+  window.addEventListener?.('resize',()=>{
+    document.querySelectorAll('.card-description').forEach(measureDescription);
+  });
   function compareFoods(a,b,sort) {
     const ac=Number(a.review_count)||0,bc=Number(b.review_count)||0;
     if(sort==='top_rated') return ((bc>0)-(ac>0)) || (ac&&bc ? (Number(b.rating_sum)*ac-Number(a.rating_sum)*bc) : 0) || bc-ac || a.id-b.id;
@@ -94,9 +123,11 @@ window.OceanReviews=(() => {
       const titles=['Ocean Champion','Campus Favorite','Rising Tide'];
       data.foods.forEach((food,index)=>{
         const card=document.createElement('article');card.className=`favorite-card favorite-rank-${index+1}`;
-        card.innerHTML=`<div class="favorite-rank">${star()}<span>#${index+1} · ${titles[index]}</span></div><img src="${esc(food.image_path)}" alt="${esc(food.name)}" width="400" height="240" loading="lazy"><div class="favorite-copy"><h3>${esc(food.name)}</h3><strong>NT$${food.price}</strong>${summary(food)}<button class="button primary favorite-add" type="button">Add to Cart +</button></div>`;
+        card.innerHTML=`<button class="photo-button" type="button" aria-label="Enlarge photo of ${esc(food.name)}"><img src="${esc(food.image_path)}" alt="${esc(food.name)}" width="400" height="240" loading="lazy"><span class="favorite-rank">${star()}<span>#${index+1} · ${titles[index]}</span></span><span class="zoom-label" aria-hidden="true">↗</span></button><div class="favorite-copy"><div class="card-meta"><span class="card-category">${esc(food.category)}</span>${rating(food)}</div><h3>${esc(food.name)}</h3>${description(food,'favorite')}${summary(food)}<div class="card-bottom"><p class="food-note" ${food.note?'':'hidden'}>${esc(food.note)}</p><div class="food-card-footer"><strong class="food-price">NT$${food.price}</strong><button class="button primary favorite-add" type="button">Add to Cart +</button></div></div></div>`;
+        card.querySelector('.photo-button').addEventListener('click',()=>window.openPhoto?.(food));
         card.querySelector('.review-summary').addEventListener('click',()=>open(food.id));
-        card.querySelector('.favorite-add').addEventListener('click',()=>{$('favorites-status').textContent=window.TideCart?.add(food.id)?`${food.name} added to your cart.`:'A dish can have up to 99 portions.';});grid.append(card);
+        card.querySelector('.card-rating').addEventListener('click',()=>open(food.id));
+        card.querySelector('.favorite-add').addEventListener('click',()=>{$('favorites-status').textContent=window.TideCart?.add(food.id,food.name)?`${food.name} added to your cart.`:'A dish can have up to 99 portions.';});grid.append(card);bindDescription(card);
       });
       $('favorites-status').textContent=data.foods.length?'':'Our ocean favorites are still waiting to be discovered!';
     }catch(error){if(current===favoritesVersion){$('favorites-status').textContent=error.message;$('favorites-retry').hidden=false;}}
@@ -154,5 +185,5 @@ window.OceanReviews=(() => {
   }
   $('eligibility-retry')?.addEventListener('click',initialiseReviewPage);
   initialiseReviewPage();
-  return {star,stars,summary,compareFoods,open,refreshFavorites:loadFavorites};
+  return {star,stars,rating,summary,description,bindDescription,compareFoods,open,refreshFavorites:loadFavorites};
 })();

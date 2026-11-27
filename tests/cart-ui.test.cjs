@@ -26,9 +26,8 @@ class Element{
   focus(){this.focused=true;}
   reset(){}
 }
-function screen(nested=false){
+function screen(){
   const nodes=new Map();const get=id=>{if(!nodes.has(id))nodes.set(id,new Element(id));return nodes.get(id);};
-  if(nested)get('cart-app-root').getAttribute=name=>name==='content'?'../':null;
   const listeners=new Map();const stored=new Map();
   const window={matchMedia:()=>({matches:true}),addEventListener:(name,fn)=>{const handlers=listeners.get(name)||[];handlers.push(fn);listeners.set(name,handlers);},dispatchEvent:event=>(listeners.get(event.type)||[]).forEach(fn=>fn(event))};
   let failed=false;let placedPayload;let orderRequests=0;const routes=[];
@@ -53,7 +52,7 @@ function screen(nested=false){
       }
       return {ok:status<400,status,json:async()=>data};
     },
-    URL,location:{href:nested?'http://localhost:8890/admin/center.php?tab=cart':'http://localhost:8890/cart.html'},navigator:{clipboard:{writeText:async()=>{}}},
+    URL,location:{href:'http://localhost:8890/cart.html'},navigator:{clipboard:{writeText:async()=>{}}},
   });
   vm.runInContext(source,context);
   return {get,cart:window.TideCart,stored,routes,setFailure:value=>{failed=value;},payload:()=>placedPayload,requests:()=>orderRequests};
@@ -95,14 +94,14 @@ test('Changing quantity after review requires a new review',async()=>{
   await app.get('place-order').events.click();assert.equal(app.requests(),0);
 });
 
-test('Unified center cart resolves original API, image and private-review paths',async()=>{
-  const app=screen(true);await tick();app.cart.add(1);
-  assert.ok(app.get('cart-items').children[0].innerHTML.includes('src="../images/ramen.jpg"'));
+test('Public cart resolves its APIs, images and private-review links outside the admin area',async()=>{
+  const app=screen();await tick();app.cart.add(1);
+  assert.ok(app.get('cart-items').children[0].innerHTML.includes('src="images/ramen.jpg"'));
   await app.get('checkout-form').events.submit({preventDefault(){}});
   await app.get('place-order').events.click();
-  assert.ok(app.routes.includes('../api/foods.php'));
-  assert.ok(app.routes.includes('../api/checkout.php'));
-  assert.ok(app.routes.includes('../api/orders.php'));
+  assert.ok(app.routes.includes('api/foods.php'));
+  assert.ok(app.routes.includes('api/checkout.php'));
+  assert.ok(app.routes.includes('api/orders.php'));
   assert.equal(app.get('open-review-link').href,'http://localhost:8890/review.html#token='+'a'.repeat(64));
   assert.equal(app.get('order-confirmation').hidden,false);
 });

@@ -3,41 +3,47 @@
 let dishes = [];
 const $ = id => document.getElementById(id);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const pageSize = 6;
-let currentCategory = 'All';
-let currentPage = 1;
-let currentSort = 'default';
+const menuParameters = new URLSearchParams(window.location.search || '');
+let currentCategory = menuParameters.get('category') || 'All';
+let currentPage = menuParameters.get('page') || '1';
+let currentSort = menuParameters.get('sort') || 'default';
+let currentSearch = menuParameters.get('q') ?? menuParameters.get('search') ?? '';
+let menuPagination = {page:1,pages:0,per_page:6,total:0,total_all:0,categories:[]};
+function menuQuery(page=currentPage) {
+  const query=new URLSearchParams({page:String(page),category:currentCategory,sort:currentSort});
+  if(currentSearch)query.set('q',currentSearch);
+  return query.toString();
+}
+function menuPageURL(page=currentPage) {
+  return `${window.location.pathname || 'index.html'}?${menuQuery(page)}`;
+}
 const grid = $('food-grid');
 const cardObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   entries.forEach(entry => { if(entry.isIntersecting) {entry.target.classList.remove('awaiting-reveal');cardObserver.unobserve(entry.target);} });
 }, {threshold:0.06}) : null;
 
-function sortedMenu() {
-  return dishes.filter(d => currentCategory === 'All' || d.category === currentCategory)
-    .sort((a,b) => window.OceanReviews ? window.OceanReviews.compareFoods(a,b,currentSort) : a.id-b.id);
-}
 function renderMenu() {
   if (cardObserver) cardObserver.disconnect();
-  const filtered = sortedMenu();
-  const pages = Math.ceil(filtered.length / pageSize);
-  currentPage = Math.min(Math.max(1,currentPage),Math.max(1,pages));
-  const start = (currentPage - 1) * pageSize;
+  const {pages,total,per_page} = menuPagination;
+  const start = (currentPage - 1) * per_page;
   grid.replaceChildren();
-  filtered.slice(start,start+pageSize).forEach(dish => {
+  dishes.forEach(dish => {
     const card = document.createElement('article');
     card.className = 'food-card';card.setAttribute('id',`dish-${dish.id}`);
     // 資料庫文字須跳脫後才插入 HTML，避免將餐點內容當成程式執行。
-    card.innerHTML = `<button class="photo-button" aria-label="Enlarge photo of ${escapeHtml(dish.name)}"><img src="${escapeHtml(dish.image_path)}" alt="${escapeHtml(dish.name)}" width="1050" height="1400" loading="lazy"><span class="card-number">${String(dish.id).padStart(2,'0')}</span><span class="zoom-label" aria-hidden="true">↗</span></button><div class="w3-container card-content"><span class="card-category">${escapeHtml(dish.category)}</span><div class="dish-title-row"><h3>${escapeHtml(dish.name)}</h3><span class="food-price">NT$${dish.price}</span></div>${window.OceanReviews?.summary(dish) || ''}<p>${escapeHtml(dish.description)}</p><p class="food-note">${escapeHtml(dish.note)}</p><button class="button primary cart-add" type="button">Add to Cart +</button></div>`;
+    card.innerHTML = `<button class="photo-button" type="button" aria-label="Enlarge photo of ${escapeHtml(dish.name)}"><img src="${escapeHtml(dish.image_path)}" alt="${escapeHtml(dish.name)}" width="1050" height="1400" loading="lazy"><span class="card-number">${String(dish.id).padStart(2,'0')}</span><span class="zoom-label" aria-hidden="true">↗</span></button><div class="w3-container card-content"><div class="card-meta"><span class="card-category">${escapeHtml(dish.category)}</span>${window.OceanReviews?.rating(dish)||''}</div><h3>${escapeHtml(dish.name)}</h3>${window.OceanReviews?.description(dish,'menu')||`<p class="food-description">${escapeHtml(dish.description)}</p>`}${window.OceanReviews?.summary(dish)||''}<div class="card-bottom"><p class="food-note">${escapeHtml(dish.note)}</p><div class="food-card-footer"><span class="food-price">NT$${dish.price}</span><button class="button primary cart-add" type="button">Add to Cart +</button></div></div></div>`;
     card.querySelector('button').addEventListener('click', () => openPhoto(dish));
     card.querySelector('.review-summary')?.addEventListener('click', () => window.OceanReviews.open(dish.id));
+    card.querySelector('.card-rating')?.addEventListener('click', () => window.OceanReviews.open(dish.id));
     card.querySelector('.cart-add').addEventListener('click', () => {
-      const added=window.TideCart?.add(dish.id);
+      const added=window.TideCart?.add(dish.id,dish.name);
       $('cart-feedback').textContent=added ? `${dish.name} added to your cart.` : 'A dish can have up to 99 portions in your cart.';
     });
     grid.append(card);
+    window.OceanReviews?.bindDescription(card);
     if(cardObserver && !reduceMotion.matches) {card.classList.add('awaiting-reveal');cardObserver.observe(card);}
   });
-  $('menu-status').textContent = filtered.length ? `Showing ${start+1}–${Math.min(start+pageSize,filtered.length)} of ${filtered.length} dishes` : 'No dishes available in this category.';
+  $('menu-status').textContent = total ? `Showing ${start+1}–${Math.min(start+dishes.length,total)} of ${total} dishes` : 'No dishes match your selection.';
   const pagination = $('pagination');
   pagination.replaceChildren();
   if (!pages) return;
@@ -47,9 +53,7 @@ function renderMenu() {
     if(page < 1 || page > pages) b.disabled = true;
     if(typeof label === 'number' && page === currentPage) b.setAttribute('aria-current','page');
     b.addEventListener('click', () => {
-      currentPage = page;renderMenu();
-      $('menu').scrollIntoView({behavior: reduceMotion.matches ? 'instant' : 'smooth',block:'start'});
-      $('pagination').querySelector('[aria-current="page"]').focus({preventScroll:true});
+      if(!b.disabled)window.location.assign(menuPageURL(page));
     });
     pagination.append(b);
   }
@@ -63,9 +67,9 @@ function applyMenuCategory(button) {
     const selected = b === button;
     b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));
   });
-  renderMenu();
+  loadMenu();
 }
-$('menu-sort').addEventListener('change', event=>{currentSort=event.target.value;currentPage=1;renderMenu();});
+$('menu-sort').addEventListener('change', event=>{currentSort=event.target.value;currentPage=1;loadMenu();});
 $('filters').addEventListener('click',event=>{
   const button=event.target.closest('[data-category]');
   if(button)applyMenuCategory(button);
@@ -340,7 +344,7 @@ function escapeHtml(value) {
 
 function updateMenuFilters() {
   const filters=$('filters');
-  const categories=new Set(dishes.map(dish=>dish.category));
+  const categories=new Set(menuPagination.categories);
   // 保留原本分類與排列，並容納資料庫未來新增的分類。
   filters.querySelectorAll('button').forEach(button=>categories.delete(button.dataset.category));
   categories.forEach(category=>{
@@ -348,16 +352,18 @@ function updateMenuFilters() {
     button.className='filter-button';button.dataset.category=category;
     button.textContent=category;button.setAttribute('aria-pressed','false');filters.append(button);
   });
-  filters.querySelector('[data-category="All"] span').textContent=dishes.length;
+  filters.querySelector('[data-category="All"] span').textContent=menuPagination.total_all;
 }
 
-async function loadMenu() {
+let menuRequestVersion=0;
+async function loadMenu(quiet=false) {
+  const version=++menuRequestVersion;
   $('menu-retry').hidden=true;
-  $('menu-status').textContent='Loading the menu…';
+  if(!quiet)$('menu-status').textContent='Loading the menu…';
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),15000);
   try {
-    const response=await fetch('api/foods.php', {cache:'no-store',signal:controller.signal});
+    const response=await fetch(`api/foods.php?${menuQuery()}`, {cache:'no-store',signal:controller.signal});
     if(!response.ok)throw new Error('Menu request failed.');
     const data=await response.json();
     if(!Array.isArray(data.dishes) || !data.dishes.every(dish=>
@@ -366,41 +372,40 @@ async function loadMenu() {
       Number.isFinite(dish.price) && dish.price>=0 &&
       /^images\/[^\\?#]+$/u.test(dish.image_path) && !dish.image_path.split('/').some(part=>part==='.' || part==='..')
     ))throw new Error('Invalid menu response.');
-    dishes=data.dishes;
-    updateMenuFilters();renderMenu();
+    if(version!==menuRequestVersion)return;
+    if(!data.pagination || data.pagination.per_page!==6)throw new Error('Invalid pagination response.');
+    dishes=data.dishes;menuPagination=data.pagination;
+    currentPage=menuPagination.page;currentCategory=menuPagination.category;currentSort=menuPagination.sort;currentSearch=menuPagination.q;
+    $('menu-sort').value=currentSort;
+    updateMenuFilters();
+    $('filters').querySelectorAll('button').forEach(button=>{
+      const selected=button.dataset.category===currentCategory;
+      button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
+    });
+    window.history.replaceState(null,'',menuPageURL()+window.location.hash);
+    renderMenu();
   } catch {
+    if(version!==menuRequestVersion)return;
     $('menu-status').textContent='The menu is temporarily unavailable. Please try again.';
     $('menu-retry').hidden=false;
   } finally {
     clearTimeout(timeout);
   }
 }
-// 回到前台時更新評價資訊，不影響寶箱目前的抽選結果。
+// Re-read the server page when ratings change, so sorting and page boundaries stay correct.
 function updateOceanReviewStats(food) {
   const dish=dishes.find(item=>item.id===food.id);
   if(dish)Object.assign(dish,{average_rating:food.average_rating,review_count:food.review_count,rating_sum:food.rating_sum});
-  if(!$('ocean-reviews-dialog')?.open)renderMenu();
+  if(!$('ocean-reviews-dialog')?.open)loadMenu(true);
 }
 let reviewStatisticsAt=Date.now();
-let reviewStatisticsPending=false;
 async function refreshOceanReviewStatistics() {
-  if(document.hidden || reviewStatisticsPending || !dishes.length || Date.now()-reviewStatisticsAt<1500)return;
-  reviewStatisticsPending=true;reviewStatisticsAt=Date.now();
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),10000);
-  try {
-    const response=await fetch('api/foods.php',{cache:'no-store',signal:controller.signal});
-    if(!response.ok)return;
-    const data=await response.json();
-    if(!Array.isArray(data.dishes))return;
-    const byId=new Map(data.dishes.map(food=>[food.id,food]));
-    dishes.forEach(dish=>{const food=byId.get(dish.id);if(food)Object.assign(dish,{average_rating:food.average_rating,review_count:food.review_count,rating_sum:food.rating_sum});});
-    if(!$('ocean-reviews-dialog')?.open)renderMenu();
-  }catch{/* 保留已載入的餐點，下一次回到分頁時再重試統計更新。 */}
-  finally{clearTimeout(timeout);reviewStatisticsPending=false;}
+  if(document.hidden || Date.now()-reviewStatisticsAt<1500 || $('ocean-reviews-dialog')?.open)return;
+  reviewStatisticsAt=Date.now();
+  await loadMenu(true);
 }
 window.addEventListener('focus',refreshOceanReviewStatistics);
 document.addEventListener('visibilitychange',refreshOceanReviewStatistics);
-$('menu-retry').addEventListener('click',loadMenu);
+$('menu-retry').addEventListener('click',()=>loadMenu());
 syncTreasure();showStorageNote();
 loadMenu();

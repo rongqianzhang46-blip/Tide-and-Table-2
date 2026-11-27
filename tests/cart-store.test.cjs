@@ -27,3 +27,9 @@ test('Corrupt storage and unavailable storage do not break cart controls',()=>{
   assert.equal(cart.add(1),true);assert.deepEqual(plain(cart.items()),[{id:1,quantity:1}]);
   const malformed=page({getItem:()=>'{broken',setItem:()=>{}});assert.deepEqual(plain(malformed.cart.items()),[]);
 });
+test('Coupon survives document reload with quantities and can be cleared after checkout',()=>{
+  const data=new Map();const storage={getItem:key=>data.get(key)||null,setItem:(key,value)=>data.set(key,value),removeItem:key=>data.delete(key)};
+  const first=page(storage);first.cart.add(1);first.cart.add(1);first.cart.coupon(' ocean10 ');
+  const second=page(storage);assert.equal(second.cart.items()[0].quantity,2);assert.equal(second.cart.coupon(),'OCEAN10');
+  second.cart.coupon('');assert.equal(page(storage).cart.coupon(),'');assert.equal(page(storage).cart.items()[0].quantity,2);
+});

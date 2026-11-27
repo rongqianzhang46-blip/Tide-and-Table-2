@@ -6,6 +6,13 @@
   let busy=false,available=0,session=null,result=null,requestKey=null;
   const money=value=>'NT$'+Number(value).toLocaleString('en-US',{maximumFractionDigits:2});
   const pause=milliseconds=>motion.matches?Promise.resolve():new Promise(resolve=>setTimeout(resolve,milliseconds));
+  function setChestOpen(value){
+    // Keep the same opaque lid in the SVG at every stage, including reduced motion.
+    $('mystery-lid').querySelectorAll('[data-lid-open]').forEach(path=>{
+      path.setAttribute('d',path.getAttribute(value?'data-lid-open':'data-lid-closed'));
+    });
+    scene.classList.toggle('is-open',value);
+  }
   function status(message){$('mystery-status').textContent=message;}
   function controls(value){
     busy=value;scene.setAttribute('aria-busy',String(value));
@@ -41,10 +48,13 @@
   }
   function reveal(data){
     result=data;
+    $('mystery-peek').hidden=true;
     $('mystery-photo').src=data.dish.image_path;$('mystery-photo').alt=data.dish.name;
     $('mystery-food-name').textContent=data.dish.name;$('mystery-food-category').textContent=data.dish.category;
     $('mystery-food-price').textContent=money(data.dish.price);
     $('mystery-food-description').textContent=data.dish.description;
+    $('mystery-food-note').textContent=data.dish.note||'';
+    $('mystery-food-note').hidden=!data.dish.note;
     $('mystery-cart-status').textContent='';$('mystery-copy-status').textContent='';
     $('mystery-reward').hidden=!data.reward;
     $('mystery-code').textContent=data.reward?data.reward.code:'';
@@ -58,8 +68,10 @@
   async function open(again=false){
     if(busy || available===0 || (result&&!again))return;
     controls(true);
+    $('mystery-peek').hidden=true;
+    $('mystery-peek-name').textContent='';
     if(again){
-      result=null;$('mystery-result').hidden=true;scene.classList.remove('is-open','has-reward','is-revealed');
+      result=null;$('mystery-result').hidden=true;setChestOpen(false);scene.classList.remove('has-reward','is-revealed');
       await pause(300);
     }
     scene.classList.add('is-shaking');$('mystery-refresh').hidden=true;
@@ -76,12 +88,18 @@
       if(!data.dish || !Number.isSafeInteger(data.dish.id) || !Number.isFinite(data.dish.price) || typeof data.dish.name!=='string' || typeof data.dish.description!=='string' || !/^images\/[^\\?#]+$/u.test(data.dish.image_path) || data.dish.image_path.split('/').some(part=>part==='.'||part==='..'))throw new Error('This surprise could not be displayed. Please try again.');
       available=data.available_count;
       await pause(Math.max(0,600-(Date.now()-started)));
-      scene.classList.remove('is-shaking');scene.classList.add('is-open');
+      scene.classList.remove('is-shaking');setChestOpen(true);
       scene.classList.toggle('has-reward',!!data.reward);
-      await pause(850);
+      $('mystery-peek-name').textContent=data.dish.name;
+      $('mystery-peek').hidden=false;
+      status(`Your ocean pick: ${data.dish.name}. Revealing your dish…`);
+      // Warm the photo cache while the name is displayed; this is the same server draw.
+      $('mystery-photo').src=data.dish.image_path;
+      await pause(1700);
       scene.classList.add('is-revealed');reveal(data);requestKey=null;
     }catch(error){
-      scene.classList.remove('is-shaking','is-open','has-reward','is-revealed');
+      $('mystery-peek').hidden=true;
+      setChestOpen(false);scene.classList.remove('is-shaking','has-reward','is-revealed');
       if(error.empty){available=0;$('mystery-availability').textContent='Every available dish will have an equal chance when the menu returns.';}
       status(error.message||'Your surprise could not be opened. Please try again.');$('mystery-refresh').hidden=false;
     }finally{controls(false);}
@@ -92,7 +110,7 @@
   $('mystery-refresh').addEventListener('click',initialise);
   $('mystery-add').addEventListener('click',()=>{
     if(busy||!result)return;
-    $('mystery-cart-status').textContent=window.TideCart?.add(result.dish.id)?`${result.dish.name} added to your cart.`:'A dish can have up to 99 portions in your cart.';
+    $('mystery-cart-status').textContent=window.TideCart?.add(result.dish.id,result.dish.name)?`${result.dish.name} added to your cart.`:'A dish can have up to 99 portions in your cart.';
   });
   $('mystery-copy').addEventListener('click',async()=>{
     if(!result?.reward)return;

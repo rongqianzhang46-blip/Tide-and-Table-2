@@ -70,39 +70,35 @@ test('Food sorting compares unrounded fractions, puts unrated last and uses stab
   assert.ok(compare(a,b,'top_rated')<0,'4.8 outranks 4.75 even though both display 4.8 and the latter has more reviews');
   assert.ok(compare(a,none,'top_rated')<0);assert.ok(compare(b,a,'most_reviewed')<0);
   assert.ok(compare(a,{...a,id:3},'top_rated')<0);
-  assert.ok(app.window.OceanReviews.summary({name:'Meal',average_rating:4.35,rating_sum:87,review_count:20}).includes('4.4 / 5'));
+  assert.ok(app.window.OceanReviews.rating({name:'Meal',average_rating:4.35,rating_sum:87,review_count:20}).includes('4.4 out of 5, 20 reviews'));
 });
 
 test('Ocean Favorites renders ranked meal cards with working review and cart actions',async()=>{
   const favorites=Array.from({length:3},(_,index)=>({id:index+1,name:`Favorite ${index+1}`,image_path:'images/ramen.jpg',price:100,average_rating:5,review_count:3,rating_sum:15}));
   const app=screen('index.html','completed',favorites);await tick();
   const grid=app.document.getElementById('favorites-grid');assert.equal(grid.children.length,3);
+  assert.ok(grid.children[0].querySelector('.card-meta .card-rating'));
+  assert.ok(grid.children[0].querySelector('.food-card-footer .food-price'));
+  let enlarged;app.window.openPhoto=food=>{enlarged=food.id;};
+  await grid.children[0].querySelector('.photo-button').fire('click');assert.equal(enlarged,1);
   for(const title of ['Ocean Champion','Campus Favorite','Rising Tide'])assert.ok(grid.textContent.includes(title));
   await grid.children[0].querySelector('.favorite-add').fire('click');assert.match(app.document.getElementById('favorites-status').textContent,/Favorite 1 added/);
+  await grid.children[0].querySelector('.card-rating').fire('click');await tick();assert.equal(app.document.getElementById('ocean-reviews-dialog').open,true);
   await grid.children[0].querySelector('.review-summary').fire('click');await tick();assert.equal(app.document.getElementById('ocean-reviews-dialog').open,true);
 });
 
-test('Full homepage filters and sorts before pagination',async()=>{
-  const document=documentFrom(fs.readFileSync(path.join(root,'index.html'),'utf8'));
-  const listeners=new Map(),storage=new Map();
-  const window={location:{hash:''},history:{pushState(){}},matchMedia:()=>({matches:true,addEventListener(){}}),crypto:require('node:crypto').webcrypto,addEventListener:(event,handler)=>{const group=listeners.get(event)||[];group.push(handler);listeners.set(event,group);},dispatchEvent:event=>(listeners.get(event.type)||[]).forEach(fn=>fn(event))};
-  const foods=Array.from({length:20},(_,index)=>({id:index+1,name:`Food ${index+1}`,description:'Test description',category:index%2?'Desserts':'Main Dishes',price:100,image_path:'images/ramen.jpg',note:'',review_count:3,average_rating:(index%5)+1,rating_sum:((index%5)+1)*3}));
-  const context=vm.createContext({window,document,location:window.location,localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},Event,URLSearchParams,AbortController,setTimeout,clearTimeout,requestAnimationFrame:()=>0,getComputedStyle:()=>({transform:'none'}),console,
-    fetch:async route=>({ok:true,json:async()=>route==='api/top-rated.php'?{foods:[]}:{dishes:foods}}),
-  });
-  vm.runInContext(fs.readFileSync(path.join(root,'cart.js'),'utf8'),context);
-  vm.runInContext(source,context);
-  vm.runInContext(fs.readFileSync(path.join(root,'script.js'),'utf8'),context);
-  await tick();
-  assert.equal(document.getElementById('food-grid').children.length,6);
-  const sort=document.getElementById('menu-sort');sort.value='top_rated';await sort.fire('change');
-  assert.equal(document.getElementById('food-grid').children[0].id,'dish-5');
-  const dessert=document.querySelector('[data-category="Desserts"]');
-  vm.runInContext("applyMenuCategory(document.querySelector('[data-category=\"Desserts\"]'))",context);
-  const visible=document.getElementById('food-grid').children;
-  assert.ok(visible.every(card=>Number(card.id.replace('dish-',''))%2===0));assert.equal(visible[0].id,'dish-10');
-  vm.runInContext('currentPage=2;renderMenu()',context);assert.equal(document.getElementById('food-grid').children.length,4);
-  sort.value='most_reviewed';await sort.fire('change');assert.equal(vm.runInContext('currentPage',context),1);
-  sort.value='top_rated';await sort.fire('change');
 
+test('Long meal descriptions expand without losing text, and short descriptions need no toggle',async()=>{
+  const app=screen('index.html');await tick();const helper=app.window.OceanReviews;
+  const card=app.document.createElement('article');const full='A delicious meal <script>safe</script> '+('with fresh ingredients '.repeat(30));
+  card.innerHTML=helper.description({id:77,description:full},'menu');
+  const paragraph=card.querySelector('.food-description');paragraph.scrollHeight=160;paragraph.clientHeight=72;
+  helper.bindDescription(card);const button=card.querySelector('.description-toggle');
+  assert.equal(button.hidden,false);assert.equal(paragraph.textContent,full);assert.equal(paragraph.querySelector('script'),null);
+  assert.equal(button.getAttribute('aria-controls'),paragraph.id);
+  await button.fire('click');assert.equal(button.getAttribute('aria-expanded'),'true');assert.equal(button.textContent,'Read Less');assert.equal(card.querySelector('.card-description').classList.contains('is-expanded'),true);assert.equal(paragraph.textContent,full);
+  await button.fire('click');assert.equal(button.getAttribute('aria-expanded'),'false');assert.equal(paragraph.textContent,full);
+  const short=app.document.createElement('article');short.innerHTML=helper.description({id:78,description:'A short meal introduction.'},'favorite');
+  short.querySelector('.food-description').scrollHeight=40;short.querySelector('.food-description').clientHeight=40;
+  helper.bindDescription(short);assert.equal(short.querySelector('.description-toggle').hidden,true);
 });

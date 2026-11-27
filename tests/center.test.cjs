@@ -15,7 +15,7 @@ function requester(){
     const text=await response.text();return {response,text,doc:documentFrom(text)};
   };
 }
-test('Unified center preserves guest cart, admin authentication, tabs, filters and CSRF',async()=>{
+test('Admin navigation is separate from customer shopping and preserves authentication, filters and CSRF',async()=>{
   const request=requester();
   const center='admin/center.php';
   let result=await request(center);
@@ -23,15 +23,17 @@ test('Unified center preserves guest cart, admin authentication, tabs, filters a
   assert.ok(result.doc.getElementById('username'));
   assert.ok(result.doc.getElementById('password'));
   assert.equal(result.doc.querySelectorAll('.center-tabs a').length,0,'Initial admin screen shows only login, without functional tabs');
+  assert.match(result.doc.querySelector('.center-brand').textContent,/ADMIN CENTER/);
+  assert.equal(result.doc.querySelector('[data-cart-count]'),null);
   result=await request(center+'?tab=cart');
+  assert.equal(result.response.status,303);
+  assert.equal(result.response.headers.get('location'),'../cart.html');
+  result=await request('cart.html');
   assert.equal(result.response.status,200);
-  assert.match(result.response.headers.get('cache-control'),/no-store/);
-  assert.equal(result.response.headers.get('x-frame-options'),'DENY');
-  assert.equal(result.doc.querySelectorAll('.center-tabs a').length,0,'Guest cart does not expose management tabs');
-  assert.equal(result.doc.getElementById('cart-app-root').getAttribute('content'),'../');
   assert.ok(result.doc.getElementById('checkout-form'));
-  assert.equal(result.doc.querySelector('.shop-header'),null,'Only the unified header is shown');
-  assert.ok(result.doc.querySelector('script[src="../cart.js?v='+result.doc.querySelector('script').getAttribute('src').split('?v=')[1]+'"]'));
+  assert.ok(result.doc.querySelector('.shop-header'));
+  assert.equal(result.doc.querySelector('.center-header'),null);
+  assert.ok(result.doc.querySelector('script[src="cart.js?v='+result.doc.querySelector('script').getAttribute('src').split('?v=')[1]+'"]'));
   assert.equal((await request(center+'?tab=../../config/database.php')).response.status,404);
   for(const tab of ['orders','reviews','menu']){
     const denied=await request(center+'?tab='+tab);
@@ -46,10 +48,30 @@ test('Unified center preserves guest cart, admin authentication, tabs, filters a
   result=await request(center+'?tab=login&next=orders',new URLSearchParams({csrf:token,username:process.env.TIDE_ADMIN_USER||'president',password:process.env.TIDE_ADMIN_PASSWORD||'dsz524'}));
   assert.equal(result.response.status,303);assert.equal(result.response.headers.get('location'),'center.php?tab=orders');
   result=await request(center+'?tab=orders');assert.equal(result.response.status,200);
-  assert.equal(result.doc.querySelectorAll('.center-tabs a').length,4,'Tabs appear after successful authentication');
+  assert.equal(result.doc.querySelectorAll('.center-tabs a').length,3,'Only management tabs appear after authentication');
   assert.ok(result.text.includes('Guest orders'));assert.equal(result.doc.querySelector('[aria-current="page"]').textContent,'Orders');
   assert.equal(result.doc.querySelector('.skip-link').getAttribute('href'),'#admin-main');
-  assert.equal((await request('admin/index.php')).response.status,200,'Original backend shares the same admin session');
+  const detailLink=result.doc.querySelector('.orders-list a')?.getAttribute('href');
+  const detailId=detailLink?new URL(detailLink,base+'admin/').searchParams.get('id'):null;
+  const detailRoutes=detailId?['admin/orders.php?id='+detailId,center+'?tab=orders&id='+detailId]:[];
+  for(const route of ['admin/index.php','admin/food.php','admin/food.php?id=1','admin/delete.php?id=1','admin/orders.php','admin/reviews.php',center+'?tab=menu',center+'?tab=food',center+'?tab=orders',center+'?tab=reviews',...detailRoutes]){
+    const page=await request(route);assert.equal(page.response.status,200,route);
+    assert.equal(page.doc.querySelectorAll('header').length,1,route);
+    const header=page.doc.querySelector('.center-header');assert.ok(header,route);
+    assert.match(header.querySelector('.center-brand').textContent,/ADMIN CENTER/);
+    assert.deepEqual(header.querySelectorAll('.center-tabs a').map(link=>link.textContent),['Dashboard','Orders','Reviews']);
+    assert.ok(header.querySelector('a[href="../index.html"]').textContent.includes('View Website'));
+    assert.ok(header.querySelector('form[action="center.php?tab=logout"]'));
+    assert.equal(page.doc.querySelector('[data-cart-count]'),null);
+    assert.equal(page.doc.getElementById('checkout-form'),null);
+    assert.equal(page.doc.getElementById('cart-items'),null);
+    assert.ok(!page.text.includes('cart.js'));
+    assert.ok(!header.textContent.includes('Cart'));
+    assert.equal(page.doc.querySelectorAll('link[href="'+page.doc.querySelectorAll('link').find(link=>link.getAttribute('href')?.startsWith('center.css')).getAttribute('href')+'"]').length,1);
+    const active=route.includes('orders')?'Orders':route.includes('reviews')?'Reviews':'Dashboard';
+    assert.equal(header.querySelector('[aria-current="page"]').textContent,active,route);
+  }
+  assert.equal((await request(center+'?tab=cart')).response.headers.get('location'),'../cart.html','Authenticated legacy cart also leaves the admin area');
   result=await request(center+'?tab=reviews&q=%3Cscript%3E&rating=5&status=hidden');
   assert.equal(result.response.status,200);
   const filters=result.doc.querySelector('.review-filter');assert.equal(filters.getAttribute('action'),'center.php');assert.equal(filters.querySelector('[name="tab"]').value,'reviews');
@@ -64,7 +86,11 @@ test('Unified center preserves guest cart, admin authentication, tabs, filters a
   result=await request(center+'?tab=login');assert.equal(result.doc.querySelectorAll('.center-tabs a').length,0,'Logout returns to the login-only interface');
   assert.equal((await request(center+'?tab=orders')).response.status,303);
   assert.equal((await request(center+'?tab=reviews')).response.status,303);
-  assert.equal((await request(center+'?tab=cart')).response.status,200,'Cart remains available after admin logout');
+  assert.equal((await request(center+'?tab=cart')).response.headers.get('location'),'../cart.html');
+  for(const route of ['admin/index.php','admin/food.php','admin/food.php?id=1','admin/delete.php?id=1','admin/orders.php','admin/reviews.php',center+'?tab=menu',center+'?tab=food',center+'?tab=delete-food&id=1']){
+    assert.equal((await request(route)).response.status,303,'Logout protects '+route);
+  }
+  const cart=await request('cart.html');assert.equal(cart.response.status,200);assert.ok(cart.doc.getElementById('checkout-form'));
 });
 
 test('Unified center submits status updates, private links and review moderation within its own routes',async()=>{
