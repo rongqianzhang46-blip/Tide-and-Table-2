@@ -113,7 +113,7 @@ window.TideCart = (() => {
     $('cart-status').classList.toggle('error',error);
   }
   function totals(value,label='Order total') {
-    return `<dl class="cart-totals"><div><dt>Subtotal</dt><dd>${money(value.subtotal_cents)}</dd></div><div><dt>Discount${value.coupon_code ? ' ('+escape(value.coupon_code)+')' : ''}</dt><dd>−${money(value.discount_cents)}</dd></div><div><dt>Delivery</dt><dd>${value.delivery_fee_cents===0?'Free':money(value.delivery_fee_cents)}</dd></div><div class="total"><dt>${label}</dt><dd>${money(value.total_cents)}</dd></div></dl>`;
+    return `<dl class="cart-totals"><div><dt>Subtotal</dt><dd>${money(value.subtotal_cents)}</dd></div><div><dt>Discount${value.coupon_code ? ' ('+escape(value.coupon_code)+')' : ''}</dt><dd>−${money(value.discount_cents)}</dd></div><div><dt>Delivery</dt><dd>${value.delivery_fee_cents===0?'Free':money(value.delivery_fee_cents)}</dd></div><div class="total"><dt>${label}</dt><dd>${'NT$'+Math.round(value.total_cents/100).toLocaleString('en-US')}</dd></div></dl>`;
   }
   function invalidate() {
     quote=null;reviewedCart='';$('order-review').hidden=true;$('place-order').disabled=true;

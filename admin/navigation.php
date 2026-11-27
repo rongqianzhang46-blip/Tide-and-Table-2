@@ -1,7 +1,5 @@
 <?php
 declare(strict_types=1);
-
-// The same header is used by both direct admin pages and center.php routes.
 function admin_navigation(): string
 {
     $loggedIn = !empty($_SESSION['admin_id']);
@@ -13,11 +11,16 @@ function admin_navigation(): string
         default => '',
     };
     $home = $loggedIn ? 'center.php?tab=menu' : 'center.php';
-    $html = '<header class="center-header"><div class="center-top"><a class="center-brand" href="' . $home . '"><img src="../images/tide-mark.svg" width="42" height="42" alt=""/><span>Tide &amp; Table<small>ADMIN CENTER</small></span></a><div class="center-account"><a href="../index.html">View Website ↗</a>';
-    if (!$loggedIn) return $html . '</div></div></header>';
-    $html .= '<form action="center.php?tab=logout" method="post"><input type="hidden" name="csrf" value="' . e(csrf_token()) . '"/><button type="submit" class="button secondary">Log out</button></form></div></div><nav class="center-tabs" aria-label="Admin navigation">';
+    $brand = '<a class="center-brand" href="' . $home . '"><img src="../images/tide-mark.svg" width="42" height="42" alt=""/><span>Tide &amp; Table<small>ADMIN CENTER</small></span></a>';
+    $website = '<a class="button secondary admin-view-website" href="../index.html">View Website ↗</a>';
+    if (!$loggedIn) return '<header class="center-header">' . $brand . '<div class="center-account">' . $website . '</div></header>';
+    $html = '<header class="center-header" id="admin-navigation"><div class="center-top">' . $brand
+        . '<button class="admin-menu-toggle" id="admin-menu-toggle" type="button" aria-controls="admin-navigation-panel" aria-expanded="false" aria-label="Open admin navigation" hidden>☰</button></div>'
+        . '<div class="center-panel" id="admin-navigation-panel"><nav class="center-tabs" aria-label="Admin navigation">';
     foreach (['menu' => 'Dashboard', 'orders' => 'Orders', 'reviews' => 'Reviews'] as $tab => $label) {
         $html .= '<a href="center.php?tab=' . $tab . '"' . ($active === $tab ? ' aria-current="page"' : '') . '>' . $label . '</a>';
     }
-    return $html . '</nav></header>';
+    return $html . '</nav><div class="center-account">' . $website
+        . '<form action="center.php?tab=logout" method="post"><input type="hidden" name="csrf" value="' . e(csrf_token()) . '"/><button type="submit" class="button secondary">Log out</button></form></div></div></header>'
+        . '<div id="admin-nav-overlay" class="admin-nav-overlay" hidden></div>';
 }

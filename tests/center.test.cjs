@@ -111,6 +111,17 @@ test('Unified center submits status updates, private links and review moderation
     await request(center+'?tab=login',new URLSearchParams({csrf:token,username:process.env.TIDE_ADMIN_USER||'president',password:process.env.TIDE_ADMIN_PASSWORD||'dsz524'}));
     let result=await request(center+'?tab=orders&id='+order.id);
     const csrf=result.doc.querySelector('[name="csrf"]').value;
+    const filters=await request(center+'?tab=orders&q='+encodeURIComponent(order.order_number)+'&status=received');
+    assert.equal(filters.response.status,200);assert.equal(filters.doc.querySelectorAll('.order-row').length,1);
+    assert.ok(filters.doc.querySelector('.order-row').textContent.includes(order.order_number));
+    assert.equal(filters.doc.querySelector('.order-filter').getAttribute('action'),'center.php');
+    assert.equal(filters.doc.querySelector('.order-filter [name="tab"]').value,'orders');
+    assert.equal((await request(center+'?tab=orders&q='+encodeURIComponent(order.order_number)+'&status=cancelled')).doc.querySelectorAll('.order-row').length,0);
+    assert.equal((await request(center+'?tab=orders&status=forged')).response.status,400);
+    assert.equal((await request(center+'?tab=orders&q=%27%20OR%201%3D1%20--')).doc.querySelectorAll('.order-row').length,0);
+    assert.ok(!filters.text.includes('Menu dashboard'));
+    assert.equal(filters.doc.querySelector('#admin-menu-toggle').getAttribute('aria-expanded'),'false');
+    assert.equal(filters.doc.querySelector('.admin-footer .footer-treasure'),null);
     assert.equal(result.doc.querySelector('form[action="center.php?tab=order-status"]').getAttribute('method'),'post');
     result=await request(center+'?tab=order-status',new URLSearchParams({csrf,id:String(order.id),status:'completed',expected_status:'received'}));
     assert.equal(result.response.status,303);assert.equal(result.response.headers.get('location'),'center.php?tab=orders&id='+order.id);

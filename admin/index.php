@@ -17,7 +17,22 @@ page_header('Menu dashboard');
 <?php if (!$foods): ?><section class="panel"><h2>A fresh start</h2><p>Add your first food item to bring the menu to life.</p></section><?php endif; ?>
 <div class="admin-food-grid">
 <?php foreach ($foods as $food): ?>
-<article class="panel admin-food" data-food-id="<?= (int) $food['id'] ?>"><img src="../<?= e($food['image_path']) ?>" alt="<?= e($food['name']) ?>" loading="lazy" width="400" height="250"><div class="admin-food-content"><span class="eyebrow"><?= e($food['category']) ?></span><h2><?= e($food['name']) ?></h2><strong class="admin-price">NT$<?= e(rtrim(rtrim(number_format((float) $food['price'], 2, '.', ''), '0'), '.')) ?></strong><p><?= e($food['description']) ?></p><?php if ($food['note'] !== ''): ?><p class="food-note"><?= e($food['note']) ?></p><?php endif; ?><p class="image-path">Image: <?= e($food['image_path']) ?></p><div class="food-actions"><a class="button secondary" href="food.php?id=<?= (int) $food['id'] ?>">Edit</a><a class="button danger-outline" href="delete.php?id=<?= (int) $food['id'] ?>">Delete</a></div></div></article>
+<article class="food-card admin-food" data-food-id="<?= (int) $food['id'] ?>">
+  <img src="../<?= e($food['image_path']) ?>" alt="<?= e($food['name']) ?>" loading="lazy" width="400" height="200">
+  <div class="admin-food-content">
+    <span class="card-category"><?= e($food['category']) ?></span>
+    <h2><?= e($food['name']) ?></h2>
+    <p class="food-description"><?= e($food['description']) ?></p>
+    <details class="admin-image-details"><summary>Image details</summary><p class="image-path"><?= e($food['image_path']) ?></p></details>
+    <div class="card-bottom">
+      <p class="food-note"><?= e($food['note']) ?></p>
+      <div class="admin-food-footer">
+        <strong class="food-price">NT$<?= e(rtrim(rtrim(number_format((float) $food['price'], 2, '.', ''), '0'), '.')) ?></strong>
+        <div class="food-actions"><a class="button secondary" href="food.php?id=<?= (int) $food['id'] ?>">Edit</a><a class="button danger-outline" href="delete.php?id=<?= (int) $food['id'] ?>">Delete</a></div>
+      </div>
+    </div>
+  </div>
+</article>
 <?php endforeach; ?>
 </div>
 <?php page_footer(); ?>

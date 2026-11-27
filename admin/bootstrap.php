@@ -129,13 +129,15 @@ function page_header(string $title): void
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Center — <?= e($title) ?> — Tide &amp; Table</title><link rel="icon" href="../images/tide-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="admin.css?v=48dbd8253975"><link rel="stylesheet" href="center.css?v=<?= substr(hash_file('sha256', __DIR__ . '/center.css'), 0, 12) ?>"><script src="admin.js?v=c3947018819a" defer></script></head>
-<body class="admin-page"><a class="skip-link" href="#admin-main">Skip to content</a>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="admin.css?v=<?= substr(hash_file('sha256', __DIR__ . '/admin.css'), 0, 12) ?>"><link rel="stylesheet" href="center.css?v=<?= substr(hash_file('sha256', __DIR__ . '/center.css'), 0, 12) ?>"><script src="admin.js?v=<?= substr(hash_file('sha256', __DIR__ . '/admin.js'), 0, 12) ?>" defer></script></head>
+<body class="admin-page<?= !empty($_SESSION['admin_id']) ? ' has-admin-sidebar' : '' ?>"><a class="skip-link" href="#admin-main">Skip to content</a>
 <?= admin_navigation() ?><main id="admin-main" class="admin-main">
 <?php
 }
 
 function page_footer(): void
 {
-    echo '</main><footer class="admin-footer">Tide &amp; Table · A little taste of escape.</footer></body></html>';
+    echo '</main>';
+    require __DIR__ . '/footer.php';
+    echo '</body></html>';
 }

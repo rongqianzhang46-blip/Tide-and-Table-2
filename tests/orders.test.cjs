@@ -99,3 +99,9 @@ test('Guest checkout calculates authoritative totals, persists atomic orders and
     assert.deepEqual(after,menu,'All user-provided dishes are preserved');
   }
 });
+
+test('PHP final bill display rounds at fifty cents without changing stored decimal amounts',()=>{
+  const code="require 'config/ordering.php'; echo json_encode(array_map(fn($c)=>[whole_bill_amount($c),decimal_amount($c)], [0,49,50,9850,100049,100050]));";
+  const values=JSON.parse(execFileSync(php,['-r',code],{cwd:root,encoding:'utf8'}));
+  assert.deepEqual(values,[['0','0.00'],['0','0.49'],['1','0.50'],['99','98.50'],['1,000','1000.49'],['1,001','1000.50']]);
+});

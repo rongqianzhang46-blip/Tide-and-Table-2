@@ -1,0 +1,722 @@
+[
+  {
+    "cards" : [
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 2113.578125,
+        "footerOverflow" : false,
+        "height" : 558.1875,
+        "photoRatio" : 2,
+        "priceY" : 2120.578125,
+        "width" : 320
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 2664.765625,
+        "footerOverflow" : false,
+        "height" : 531.1875,
+        "photoRatio" : 2,
+        "priceY" : 2671.765625,
+        "width" : 320
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 3218.765625,
+        "footerOverflow" : false,
+        "height" : 534,
+        "photoRatio" : 2,
+        "priceY" : 3225.765625,
+        "width" : 320
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 3772.765625,
+        "footerOverflow" : false,
+        "height" : 534,
+        "photoRatio" : 2,
+        "priceY" : 3779.765625,
+        "width" : 320
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 4323.953125,
+        "footerOverflow" : false,
+        "height" : 531.1875,
+        "photoRatio" : 2,
+        "priceY" : 4330.953125,
+        "width" : 320
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 4875.140625,
+        "footerOverflow" : false,
+        "height" : 531.1875,
+        "photoRatio" : 2,
+        "priceY" : 4882.140625,
+        "width" : 320
+      }
+    ],
+    "columns" : "320px",
+    "descriptions" : [
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 123
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 125
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 102
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 121
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 129
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 128
+      }
+    ],
+    "errors" : [
+
+    ],
+    "pageHeight" : 8585,
+    "pageWidth" : 360,
+    "sections" : [
+      {
+        "height" : 937,
+        "id" : "home",
+        "y" : 138
+      },
+      {
+        "height" : 4083,
+        "id" : "menu",
+        "y" : 1075
+      },
+      {
+        "height" : 350,
+        "id" : "ocean-favorites",
+        "y" : 5158
+      },
+      {
+        "height" : 937,
+        "id" : "ocean-mystery-box",
+        "y" : 5508
+      },
+      {
+        "height" : 1077,
+        "id" : "about",
+        "y" : 6445
+      },
+      {
+        "height" : 760,
+        "id" : "contact",
+        "y" : 7523
+      }
+    ],
+    "smoke" : {
+      "cartAdded" : true,
+      "cartNotification" : true,
+      "descriptionExpanded" : true,
+      "photoOpened" : true
+    },
+    "typography" : {
+      ".about-copy p" : {
+        "font" : "18px",
+        "height" : 168,
+        "line" : "28.799999px",
+        "text" : "Meet Tide & Table, an online food delivery restaurant designed for college students. We be",
+        "width" : 320,
+        "x" : 20
+      },
+      ".cart-add" : {
+        "font" : "16px",
+        "height" : 48,
+        "line" : "22.4px",
+        "text" : "Add to Cart +",
+        "width" : 160,
+        "x" : 163
+      },
+      ".contact-section p" : {
+        "font" : "18px",
+        "height" : 56,
+        "line" : "28.799999px",
+        "text" : "Have an idea, a craving, or a little feedback? We'd love to hear it.",
+        "width" : 320,
+        "x" : 20
+      },
+      ".food-card h3" : {
+        "font" : "22px",
+        "height" : 54,
+        "line" : "27.5px",
+        "text" : "Taiwanese Crispy Fried Chicken Rice",
+        "width" : 286,
+        "x" : 37
+      },
+      ".food-description" : {
+        "font" : "18px",
+        "height" : 81,
+        "line" : "27.9px",
+        "text" : "Crispy spiced chicken with fluffy rice, a fried egg, and fresh vegetables, bringing savory",
+        "width" : 286,
+        "x" : 37
+      },
+      ".hero-description" : {
+        "font" : "20px",
+        "height" : 128,
+        "line" : "32px",
+        "text" : "Dive into tasty bites and refreshing drinks, delivered straight to your campus. Your perfe",
+        "width" : 320,
+        "x" : 20
+      },
+      ".mystery-copy h2" : {
+        "font" : "36px",
+        "height" : 41,
+        "line" : "41.759998px",
+        "text" : "Ocean Mystery Box",
+        "width" : 320,
+        "x" : 20
+      },
+      ".mystery-copy>p" : {
+        "font" : "18px",
+        "height" : 56,
+        "line" : "28.799999px",
+        "text" : "Not sure what to eat? Let the ocean surprise you!",
+        "width" : 320,
+        "x" : 20
+      },
+      ".nav-links a" : {
+        "font" : "15px",
+        "height" : 48,
+        "line" : "22.5px",
+        "text" : "⌂Home",
+        "width" : 191,
+        "x" : -214
+      },
+      ".section-heading h2" : {
+        "font" : "36px",
+        "height" : 82,
+        "line" : "41.759998px",
+        "text" : "What are you craving?",
+        "width" : 320,
+        "x" : 20
+      },
+      "form .w3-input" : {
+        "font" : "16px",
+        "height" : 52,
+        "line" : "26.4px",
+        "text" : "",
+        "width" : 320,
+        "x" : 20
+      },
+      "h1" : {
+        "font" : "49px",
+        "height" : 200,
+        "line" : "50.959999px",
+        "text" : "A wave of flavor,right to your campus.",
+        "width" : 320,
+        "x" : 20
+      }
+    },
+    "viewport" : 375,
+    "visibility" : "hidden"
+  },
+  {
+    "cards" : [
+      {
+        "buttonWidth" : 195.84375,
+        "buttonY" : 1469.3125,
+        "footerOverflow" : false,
+        "height" : 557.921875,
+        "photoRatio" : 2,
+        "priceY" : 1427.3125,
+        "width" : 229.84375
+      },
+      {
+        "buttonWidth" : 195.859375,
+        "buttonY" : 1469.3125,
+        "footerOverflow" : false,
+        "height" : 557.921875,
+        "photoRatio" : 2.0001503533303264,
+        "priceY" : 1427.3125,
+        "width" : 229.859375
+      },
+      {
+        "buttonWidth" : 195.84375,
+        "buttonY" : 1469.3125,
+        "footerOverflow" : false,
+        "height" : 557.921875,
+        "photoRatio" : 2,
+        "priceY" : 1427.3125,
+        "width" : 229.84375
+      },
+      {
+        "buttonWidth" : 195.84375,
+        "buttonY" : 2047.234375,
+        "footerOverflow" : false,
+        "height" : 557.921875,
+        "photoRatio" : 2,
+        "priceY" : 2005.234375,
+        "width" : 229.84375
+      },
+      {
+        "buttonWidth" : 195.859375,
+        "buttonY" : 2047.234375,
+        "footerOverflow" : false,
+        "height" : 557.921875,
+        "photoRatio" : 2.0001503533303264,
+        "priceY" : 2005.234375,
+        "width" : 229.859375
+      },
+      {
+        "buttonWidth" : 195.84375,
+        "buttonY" : 2047.234375,
+        "footerOverflow" : false,
+        "height" : 557.921875,
+        "photoRatio" : 2,
+        "priceY" : 2005.234375,
+        "width" : 229.84375
+      }
+    ],
+    "columns" : "229.84375px 229.859375px 229.84375px",
+    "descriptions" : [
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 162,
+        "text" : 123
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 189,
+        "text" : 125
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 135,
+        "text" : 102
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 162,
+        "text" : 121
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 189,
+        "text" : 129
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 162,
+        "text" : 128
+      }
+    ],
+    "errors" : [
+
+    ],
+    "pageHeight" : 4586,
+    "pageWidth" : 1009,
+    "sections" : [
+      {
+        "height" : 569,
+        "id" : "home",
+        "y" : 48
+      },
+      {
+        "height" : 1713,
+        "id" : "menu",
+        "y" : 617
+      },
+      {
+        "height" : 316,
+        "id" : "ocean-favorites",
+        "y" : 2330
+      },
+      {
+        "height" : 665,
+        "id" : "ocean-mystery-box",
+        "y" : 2646
+      },
+      {
+        "height" : 618,
+        "id" : "about",
+        "y" : 3311
+      },
+      {
+        "height" : 442,
+        "id" : "contact",
+        "y" : 3929
+      }
+    ],
+    "smoke" : {
+      "cartAdded" : true,
+      "cartNotification" : true,
+      "descriptionExpanded" : true,
+      "photoOpened" : true
+    },
+    "typography" : {
+      ".about-copy p" : {
+        "font" : "18px",
+        "height" : 140,
+        "line" : "28.799999px",
+        "text" : "Meet Tide & Table, an online food delivery restaurant designed for college students. We be",
+        "width" : 392.4375,
+        "x" : 585.84375
+      },
+      ".cart-add" : {
+        "font" : "16px",
+        "height" : 48,
+        "line" : "22.4px",
+        "text" : "Add to Cart +",
+        "width" : 195.84375,
+        "x" : 265.71875
+      },
+      ".contact-section p" : {
+        "font" : "18px",
+        "height" : 56,
+        "line" : "28.799999px",
+        "text" : "Have an idea, a craving, or a little feedback? We'd love to hear it.",
+        "width" : 290.890625,
+        "x" : 248.71875
+      },
+      ".food-card h3" : {
+        "font" : "22px",
+        "height" : 54,
+        "line" : "27.5px",
+        "text" : "Taiwanese Crispy Fried Chicken Rice",
+        "width" : 195.84375,
+        "x" : 265.71875
+      },
+      ".food-description" : {
+        "font" : "18px",
+        "height" : 81,
+        "line" : "27.9px",
+        "text" : "Crispy spiced chicken with fluffy rice, a fried egg, and fresh vegetables, bringing savory",
+        "width" : 195.84375,
+        "x" : 265.71875
+      },
+      ".hero-description" : {
+        "font" : "20px",
+        "height" : 96,
+        "line" : "32px",
+        "text" : "Dive into tasty bites and refreshing drinks, delivered straight to your campus. Your perfe",
+        "width" : 392.484375,
+        "x" : 248.71875
+      },
+      ".mystery-copy h2" : {
+        "font" : "38px",
+        "height" : 44,
+        "line" : "44.080002px",
+        "text" : "Ocean Mystery Box",
+        "width" : 341.6875,
+        "x" : 248.71875
+      },
+      ".mystery-copy>p" : {
+        "font" : "18px",
+        "height" : 56,
+        "line" : "28.799999px",
+        "text" : "Not sure what to eat? Let the ocean surprise you!",
+        "width" : 341.6875,
+        "x" : 248.71875
+      },
+      ".nav-links a" : {
+        "font" : "15px",
+        "height" : 48,
+        "line" : "22.5px",
+        "text" : "⌂Home",
+        "width" : 173,
+        "x" : 22
+      },
+      ".section-heading h2" : {
+        "font" : "38px",
+        "height" : 44,
+        "line" : "44.080002px",
+        "text" : "What are you craving?",
+        "width" : 345.65625,
+        "x" : 248.71875
+      },
+      "form .w3-input" : {
+        "font" : "16px",
+        "height" : 52,
+        "line" : "26.4px",
+        "text" : "",
+        "width" : 197.828125,
+        "x" : 567.609375
+      },
+      "h1" : {
+        "font" : "47px",
+        "height" : 144,
+        "line" : "48.880001px",
+        "text" : "A wave of flavor,right to your campus.",
+        "width" : 392.484375,
+        "x" : 248.71875
+      }
+    },
+    "viewport" : 1024,
+    "visibility" : "hidden"
+  },
+  {
+    "cards" : [
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 1392.40625,
+        "footerOverflow" : false,
+        "height" : 564.015625,
+        "photoRatio" : 2,
+        "priceY" : 1399.40625,
+        "width" : 331.65625
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 1392.40625,
+        "footerOverflow" : false,
+        "height" : 564.015625,
+        "photoRatio" : 2.0001009183570493,
+        "priceY" : 1399.40625,
+        "width" : 331.671875
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 1392.40625,
+        "footerOverflow" : false,
+        "height" : 564.015625,
+        "photoRatio" : 2.0001009183570493,
+        "priceY" : 1399.40625,
+        "width" : 331.671875
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 1949.421875,
+        "footerOverflow" : false,
+        "height" : 537.015625,
+        "photoRatio" : 2,
+        "priceY" : 1956.421875,
+        "width" : 331.65625
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 1949.421875,
+        "footerOverflow" : false,
+        "height" : 537.015625,
+        "photoRatio" : 2.0001009183570493,
+        "priceY" : 1956.421875,
+        "width" : 331.671875
+      },
+      {
+        "buttonWidth" : 160,
+        "buttonY" : 1949.421875,
+        "footerOverflow" : false,
+        "height" : 537.015625,
+        "photoRatio" : 2.0001009183570493,
+        "priceY" : 1956.421875,
+        "width" : 331.671875
+      }
+    ],
+    "columns" : "331.65625px 331.671875px 331.671875px",
+    "descriptions" : [
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 123
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 125
+      },
+      {
+        "client" : 81,
+        "hidden" : true,
+        "scroll" : 81,
+        "text" : 102
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 121
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 129
+      },
+      {
+        "client" : 81,
+        "hidden" : false,
+        "scroll" : 108,
+        "text" : 128
+      }
+    ],
+    "errors" : [
+
+    ],
+    "pageHeight" : 4404,
+    "pageWidth" : 1351,
+    "sections" : [
+      {
+        "height" : 523,
+        "id" : "home",
+        "y" : 64
+      },
+      {
+        "height" : 1615,
+        "id" : "menu",
+        "y" : 587
+      },
+      {
+        "height" : 318,
+        "id" : "ocean-favorites",
+        "y" : 2202
+      },
+      {
+        "height" : 587,
+        "id" : "ocean-mystery-box",
+        "y" : 2520
+      },
+      {
+        "height" : 640,
+        "id" : "about",
+        "y" : 3107
+      },
+      {
+        "height" : 442,
+        "id" : "contact",
+        "y" : 3747
+      }
+    ],
+    "smoke" : {
+      "cartAdded" : true,
+      "cartNotification" : true,
+      "descriptionExpanded" : true,
+      "photoOpened" : true
+    },
+    "typography" : {
+      ".about-copy p" : {
+        "font" : "18px",
+        "height" : 84,
+        "line" : "28.799999px",
+        "text" : "Meet Tide & Table, an online food delivery restaurant designed for college students. We be",
+        "width" : 553.6875,
+        "x" : 757.3125
+      },
+      ".cart-add" : {
+        "font" : "16px",
+        "height" : 48,
+        "line" : "22.4px",
+        "text" : "Add to Cart +",
+        "width" : 160,
+        "x" : 430.65625
+      },
+      ".contact-section p" : {
+        "font" : "18px",
+        "height" : 56,
+        "line" : "28.799999px",
+        "text" : "Have an idea, a craving, or a little feedback? We'd love to hear it.",
+        "width" : 406.328125,
+        "x" : 276
+      },
+      ".food-card h3" : {
+        "font" : "22px",
+        "height" : 54,
+        "line" : "27.5px",
+        "text" : "Taiwanese Crispy Fried Chicken Rice",
+        "width" : 297.65625,
+        "x" : 293
+      },
+      ".food-description" : {
+        "font" : "18px",
+        "height" : 81,
+        "line" : "27.9px",
+        "text" : "Crispy spiced chicken with fluffy rice, a fried egg, and fresh vegetables, bringing savory",
+        "width" : 297.65625,
+        "x" : 293
+      },
+      ".hero-description" : {
+        "font" : "20px",
+        "height" : 64,
+        "line" : "32px",
+        "text" : "Dive into tasty bites and refreshing drinks, delivered straight to your campus. Your perfe",
+        "width" : 564.53125,
+        "x" : 276
+      },
+      ".mystery-copy h2" : {
+        "font" : "40px",
+        "height" : 46,
+        "line" : "46.400002px",
+        "text" : "Ocean Mystery Box",
+        "width" : 481.421875,
+        "x" : 276
+      },
+      ".mystery-copy>p" : {
+        "font" : "18px",
+        "height" : 28,
+        "line" : "28.799999px",
+        "text" : "Not sure what to eat? Let the ocean surprise you!",
+        "width" : 481.421875,
+        "x" : 276
+      },
+      ".nav-links a" : {
+        "font" : "15px",
+        "height" : 48,
+        "line" : "22.5px",
+        "text" : "⌂Home",
+        "width" : 191,
+        "x" : 22
+      },
+      ".section-heading h2" : {
+        "font" : "40px",
+        "height" : 46,
+        "line" : "46.400002px",
+        "text" : "What are you craving?",
+        "width" : 365.390625,
+        "x" : 276
+      },
+      "form .w3-input" : {
+        "font" : "16px",
+        "height" : 52,
+        "line" : "26.4px",
+        "text" : "",
+        "width" : 279.328125,
+        "x" : 737.328125
+      },
+      "h1" : {
+        "font" : "62.835999px",
+        "height" : 130,
+        "line" : "65.349442px",
+        "text" : "A wave of flavor,right to your campus.",
+        "width" : 564.53125,
+        "x" : 276
+      }
+    },
+    "viewport" : 1366,
+    "visibility" : "hidden"
+  }
+]

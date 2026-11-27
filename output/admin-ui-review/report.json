@@ -1,0 +1,326 @@
+[
+  {
+    "errors" : [
+
+    ],
+    "hasCart" : false,
+    "navigation" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "opened" : true
+    },
+    "pageHeight" : 1435,
+    "pageWidth" : 360,
+    "path" : "?tab=orders&q=__visual_no_match__",
+    "search" : {
+      "help" : "Order number, guest name or phone",
+      "placeholder" : "Find an order"
+    },
+    "selectArrow" : "url(\"http:\/\/localhost:8890\/images\/select-chevron.svg\")",
+    "type" : {
+      "button" : {
+        "font" : "16px",
+        "height" : 48,
+        "text" : "Filter",
+        "width" : 274,
+        "x" : 43,
+        "y" : 606
+      },
+      "heading" : {
+        "font" : "32px",
+        "height" : 36,
+        "text" : "Guest orders",
+        "width" : 287.578125,
+        "x" : 20,
+        "y" : 133
+      },
+      "label" : {
+        "font" : "16px",
+        "height" : 112,
+        "text" : "SearchOrder number, guest name or phone",
+        "width" : 274,
+        "x" : 43,
+        "y" : 375
+      },
+      "paragraph" : {
+        "font" : "18px",
+        "height" : 28,
+        "text" : "Orders from your virtual restaurant.",
+        "width" : 287.578125,
+        "x" : 20,
+        "y" : 183
+      }
+    },
+    "viewport" : 375
+  },
+  {
+    "errors" : [
+
+    ],
+    "hasCart" : false,
+    "navigation" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "opened" : true
+    },
+    "pageHeight" : 1937,
+    "pageWidth" : 360,
+    "path" : "?tab=reviews&q=__visual_no_match__",
+    "search" : {
+      "help" : "Food name or review text",
+      "placeholder" : "Search reviews"
+    },
+    "selectArrow" : "url(\"http:\/\/localhost:8890\/images\/select-chevron.svg\")",
+    "type" : {
+      "button" : {
+        "font" : "16px",
+        "height" : 48,
+        "text" : "Filter",
+        "width" : 274,
+        "x" : 43,
+        "y" : 1136
+      },
+      "heading" : {
+        "font" : "32px",
+        "height" : 36,
+        "text" : "Reviews Management",
+        "width" : 320,
+        "x" : 20,
+        "y" : 133
+      },
+      "label" : {
+        "font" : "16px",
+        "height" : 112,
+        "text" : "SearchFood name or review text",
+        "width" : 274,
+        "x" : 43,
+        "y" : 703
+      },
+      "paragraph" : {
+        "font" : "18px",
+        "height" : 84,
+        "text" : "Moderate visibility while preserving every guest's original words and rating.",
+        "width" : 320,
+        "x" : 20,
+        "y" : 183
+      }
+    },
+    "viewport" : 375
+  },
+  {
+    "errors" : [
+
+    ],
+    "hasCart" : false,
+    "navigation" : {
+      "closed" : true,
+      "closedAgain" : null,
+      "opened" : null
+    },
+    "pageHeight" : 1012,
+    "pageWidth" : 1009,
+    "path" : "?tab=orders&q=__visual_no_match__",
+    "search" : {
+      "help" : "Order number, guest name or phone",
+      "placeholder" : "Find an order"
+    },
+    "selectArrow" : "url(\"http:\/\/localhost:8890\/images\/select-chevron.svg\")",
+    "type" : {
+      "button" : {
+        "font" : "16px",
+        "height" : 48,
+        "text" : "Filter",
+        "width" : 77.90625,
+        "x" : 819.25,
+        "y" : 375
+      },
+      "heading" : {
+        "font" : "40px",
+        "height" : 46,
+        "text" : "Guest orders",
+        "width" : 287.578125,
+        "x" : 242,
+        "y" : 81
+      },
+      "label" : {
+        "font" : "16px",
+        "height" : 112,
+        "text" : "SearchOrder number, guest name or phone",
+        "width" : 310.125,
+        "x" : 271,
+        "y" : 343
+      },
+      "paragraph" : {
+        "font" : "18px",
+        "height" : 28,
+        "text" : "Orders from your virtual restaurant.",
+        "width" : 287.578125,
+        "x" : 242,
+        "y" : 141
+      }
+    },
+    "viewport" : 1024
+  },
+  {
+    "errors" : [
+
+    ],
+    "hasCart" : false,
+    "navigation" : {
+      "closed" : true,
+      "closedAgain" : null,
+      "opened" : null
+    },
+    "pageHeight" : 1265,
+    "pageWidth" : 1009,
+    "path" : "?tab=reviews&q=__visual_no_match__",
+    "search" : {
+      "help" : "Food name or review text",
+      "placeholder" : "Search reviews"
+    },
+    "selectArrow" : "url(\"http:\/\/localhost:8890\/images\/select-chevron.svg\")",
+    "type" : {
+      "button" : {
+        "font" : "16px",
+        "height" : 48,
+        "text" : "Filter",
+        "width" : 77.90625,
+        "x" : 271,
+        "y" : 660
+      },
+      "heading" : {
+        "font" : "40px",
+        "height" : 46,
+        "text" : "Reviews Management",
+        "width" : 616.796875,
+        "x" : 242,
+        "y" : 81
+      },
+      "label" : {
+        "font" : "16px",
+        "height" : 133,
+        "text" : "SearchFood name or review text",
+        "width" : 160.75,
+        "x" : 271,
+        "y" : 481
+      },
+      "paragraph" : {
+        "font" : "18px",
+        "height" : 28,
+        "text" : "Moderate visibility while preserving every guest's original words and rating.",
+        "width" : 616.796875,
+        "x" : 242,
+        "y" : 141
+      }
+    },
+    "viewport" : 1024
+  },
+  {
+    "errors" : [
+
+    ],
+    "hasCart" : false,
+    "navigation" : {
+      "closed" : true,
+      "closedAgain" : null,
+      "opened" : null
+    },
+    "pageHeight" : 1012,
+    "pageWidth" : 1351,
+    "path" : "?tab=orders&q=__visual_no_match__",
+    "search" : {
+      "help" : "Order number, guest name or phone",
+      "placeholder" : "Find an order"
+    },
+    "selectArrow" : "url(\"http:\/\/localhost:8890\/images\/select-chevron.svg\")",
+    "type" : {
+      "button" : {
+        "font" : "16px",
+        "height" : 48,
+        "text" : "Filter",
+        "width" : 77.90625,
+        "x" : 1161.25,
+        "y" : 375
+      },
+      "heading" : {
+        "font" : "40px",
+        "height" : 46,
+        "text" : "Guest orders",
+        "width" : 287.578125,
+        "x" : 260,
+        "y" : 81
+      },
+      "label" : {
+        "font" : "16px",
+        "height" : 112,
+        "text" : "SearchOrder number, guest name or phone",
+        "width" : 472.125,
+        "x" : 289,
+        "y" : 343
+      },
+      "paragraph" : {
+        "font" : "18px",
+        "height" : 28,
+        "text" : "Orders from your virtual restaurant.",
+        "width" : 287.578125,
+        "x" : 260,
+        "y" : 141
+      }
+    },
+    "viewport" : 1366
+  },
+  {
+    "errors" : [
+
+    ],
+    "hasCart" : false,
+    "navigation" : {
+      "closed" : true,
+      "closedAgain" : null,
+      "opened" : null
+    },
+    "pageHeight" : 1122,
+    "pageWidth" : 1351,
+    "path" : "?tab=reviews&q=__visual_no_match__",
+    "search" : {
+      "help" : "Food name or review text",
+      "placeholder" : "Search reviews"
+    },
+    "selectArrow" : "url(\"http:\/\/localhost:8890\/images\/select-chevron.svg\")",
+    "type" : {
+      "button" : {
+        "font" : "16px",
+        "height" : 48,
+        "text" : "Filter",
+        "width" : 77.90625,
+        "x" : 1161.25,
+        "y" : 485
+      },
+      "heading" : {
+        "font" : "40px",
+        "height" : 46,
+        "text" : "Reviews Management",
+        "width" : 616.796875,
+        "x" : 260,
+        "y" : 81
+      },
+      "label" : {
+        "font" : "16px",
+        "height" : 112,
+        "text" : "SearchFood name or review text",
+        "width" : 204.0625,
+        "x" : 289,
+        "y" : 453
+      },
+      "paragraph" : {
+        "font" : "18px",
+        "height" : 28,
+        "text" : "Moderate visibility while preserving every guest's original words and rating.",
+        "width" : 616.796875,
+        "x" : 260,
+        "y" : 141
+      }
+    },
+    "viewport" : 1366
+  }
+]

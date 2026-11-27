@@ -1,1 +1,20 @@
-.center-header{background:linear-gradient(110deg,#d9eeec,#c5e5eb);border-bottom:1px solid #bddbd7;padding:20px max(24px,calc((100% - 1200px)/2))}.center-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.center-brand{display:flex;gap:12px;align-items:center;font:26px/1.2 Georgia,serif}.center-brand small{display:block;margin-top:6px;font:8px/1.4 "Segoe UI",sans-serif;letter-spacing:2px}.center-account{display:flex;gap:18px;align-items:center;font-size:13px}.center-account form{margin:0}.center-account .button{padding:9px 16px;min-height:42px}.center-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}.center-tabs>a{display:block;padding:11px 14px;border:1px solid #b1ceca;border-radius:9px;text-align:center;background:#f7fbf6;color:var(--ink);font-size:13px;font-weight:600;min-height:44px}.center-tabs>a:hover{background:#d6efec}.center-tabs>a[aria-current=page]{background:var(--ink);color:white;border-color:var(--ink)}.center-tabs>a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}@media(max-width:650px){.center-header{padding:18px 20px}.center-top{gap:16px}.center-brand{font-size:24px}.center-account{gap:14px;font-size:12px}.center-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}.center-tabs>a{font-size:12px;padding:11px 9px}}
+.center-header{background:linear-gradient(180deg,#e8f5f4,#d9eceb);border-bottom:1px solid #bddbd7;padding:20px var(--admin-inset);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.center-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.center-brand{display:flex;gap:10px;align-items:center;font:22px/1.2 Georgia,serif;min-width:0}
+.center-brand img{flex:0 0 36px;width:36px;height:36px}
+.center-brand small{display:block;margin-top:6px;font:10px/1.4 "Segoe UI",sans-serif;letter-spacing:1.5px}
+.center-account{display:flex;gap:12px;align-items:center;font-size:16px}
+.center-account form{margin:0}
+.center-account .button{min-height:48px;padding:10px 12px;border:1px solid #b8d1ca;background:#fffdf8;color:var(--ink);text-align:center}
+.center-tabs{display:flex;flex-direction:column;gap:8px;margin:0}
+.center-tabs>a{display:block;padding:12px 14px;border-radius:8px;text-align:left;color:var(--ink);font-size:16px;font-weight:500;line-height:1.5;min-height:48px;overflow-wrap:anywhere}
+.center-tabs>a:hover{background:#d6e9e3}
+.center-tabs>a[aria-current=page]{background:var(--ink);color:white}
+.center-tabs>a:focus-visible,.admin-menu-toggle:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.has-admin-sidebar .center-header{position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:30;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:28px 14px 24px;border-right:1px solid #c6deda;border-bottom:0;overflow-y:auto}
+.has-admin-sidebar .center-panel{display:flex;flex-direction:column;gap:28px;flex:1;margin-top:36px}
+.has-admin-sidebar .center-account{flex-direction:column;align-items:stretch;margin-top:auto}
+.has-admin-sidebar .center-account form,.has-admin-sidebar .center-account .button{width:100%}
+.admin-menu-toggle{display:none;width:48px;height:48px;font-size:26px;border-radius:8px;flex-shrink:0}
+.admin-nav-overlay{position:fixed;inset:72px 0 0;z-index:25;background:#14394b66}
+@media(max-width:992px){.has-admin-sidebar .center-header{inset:0 0 auto;width:100%;height:72px;padding:12px 20px;border-right:0;border-bottom:1px solid #bddbd7;overflow:visible}.center-brand{font-size:22px}.admin-menu-toggle{display:block}.has-admin-sidebar .center-panel{position:fixed;left:0;top:72px;bottom:0;width:min(300px,100%);margin:0;padding:24px 20px;background:linear-gradient(180deg,#e8f5f4,#d9eceb);overflow-y:auto;box-shadow:12px 0 30px #164b691f}.admin-nav-ready .has-admin-sidebar .center-panel{display:none}.admin-nav-ready .has-admin-sidebar .center-header.is-open .center-panel{display:flex}.admin-menu-open{overflow:hidden}.center-header{padding:18px 20px;flex-wrap:wrap}}

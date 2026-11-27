@@ -38,8 +38,14 @@ test('First/last boundaries disable arrows and the PHP-normalized page is marked
   const first=await screen('?page=1');const buttons=first.document.getElementById('pagination').querySelectorAll('button');assert.equal(buttons[0].disabled,true);await buttons[0].fire('click');assert.equal(first.navigations.length,0);
   const last=await screen('?page=999');const end=last.document.getElementById('pagination').querySelectorAll('button');assert.equal(end.at(-1).disabled,true);assert.equal(last.document.getElementById('food-grid').children.length,2);assert.equal(last.document.querySelector('[aria-current="page"]').textContent,'3');assert.equal(new URLSearchParams(last.window.location.search).get('page'),'3');
 });
-test('Pagination startup clears anchors and restores the top instantly instead of smooth scrolling',()=>{
-  const source=html.match(/<script>([\s\S]*?)<\/script>/)[1];const calls=[],events={};
-  const window={location:{search:'?page=2',pathname:'/index.html',hash:'#menu'},history:{replaceState(...args){calls.push(args[2]);}},scrollTo:options=>calls.push(options),addEventListener:(name,fn)=>events[name]=fn};
-  vm.runInNewContext(source,{window,URLSearchParams});assert.equal(window.history.scrollRestoration,'manual');assert.equal(calls[0],'/index.html?page=2');assert.equal(calls[1].behavior,'instant');assert.equal(calls[1].top,0);events.pageshow();assert.equal(calls[2].behavior,'instant');
+test('Pagination startup restores the menu instantly and leaves initial home visits alone',()=>{
+  const source=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for(const mobile of [false,true]){
+    const calls=[],events={};const window={scrollY:100,location:{search:'?page=2&q=Rice',pathname:'/index.html',hash:'#menu'},history:{replaceState(...args){calls.push(args[2]);}},scrollTo:options=>calls.push(options),addEventListener:(name,fn)=>events[name]=fn,getComputedStyle:()=>({display:mobile?'flex':'none'})};
+    const document={getElementById:()=>({getBoundingClientRect:()=>({top:500})}),querySelector:()=>({getBoundingClientRect:()=>({height:72})})};
+    vm.runInNewContext(source,{window,document,URLSearchParams});assert.equal(window.history.scrollRestoration,'manual');assert.equal(calls[0],'/index.html?page=2&q=Rice');
+    events.load();assert.equal(calls[1].behavior,'instant');assert.equal(calls[1].top,mobile?512:600);events.pageshow();assert.equal(calls[2].behavior,'instant');
+  }
+  const window={location:{search:'',hash:''},addEventListener:()=>assert.fail('Initial home must not force scrolling')};
+  vm.runInNewContext(source,{window,URLSearchParams});
 });

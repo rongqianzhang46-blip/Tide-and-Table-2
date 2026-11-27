@@ -17,6 +17,12 @@ function decimal_amount(int $amount): string
     return intdiv($amount, 100) . '.' . str_pad((string) ($amount % 100), 2, '0', STR_PAD_LEFT);
 }
 
+// Round only the displayed final bill; stored amounts and discount calculations stay in cents.
+function whole_bill_amount(int $amount): string
+{
+    return number_format(intdiv($amount + 50, 100), 0, '.', ',');
+}
+
 function order_quote(PDO $pdo, array $data, bool $lock = false): array
 {
     $items = $data['items'] ?? null;

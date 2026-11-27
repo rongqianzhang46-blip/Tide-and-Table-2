@@ -4,12 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    // Menu pagination loads a new document at the top, without scroll restoration or animation.
-    if(new URLSearchParams(window.location.search).has('page')){
+    // Restore pagination and refresh directly to the menu, without a scrolling animation.
+    if(new URLSearchParams(window.location.search).has('page') || window.location.hash==='#menu'){
       window.history.scrollRestoration='manual';
       if(window.location.hash)window.history.replaceState(null,'',window.location.pathname+window.location.search);
-      const menuPageTop=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
-      menuPageTop();window.addEventListener('pageshow',menuPageTop);
+      const restoreMenu=()=>{
+        const menu=document.getElementById('menu');
+        if(!menu)return;
+        const header=document.querySelector('.mobile-header');
+        const offset=header && window.getComputedStyle(header).display!=='none' ? header.getBoundingClientRect().height+16 : 0;
+        window.scrollTo({top:Math.max(0,menu.getBoundingClientRect().top+window.scrollY-offset),left:0,behavior:'instant'});
+      };
+      window.addEventListener('load',restoreMenu);
+      window.addEventListener('pageshow',restoreMenu);
     }
   </script>
   <meta name="theme-color" content="#164b69">
@@ -17,11 +24,11 @@
   <title>Tide & Table — Campus Food Delivery</title>
   <link rel="icon" href="images/tide-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/w3.css">
-  <link rel="stylesheet" href="style.css?v=11405117db62">
-  <link rel="stylesheet" href="mystery-box.css?v=a62bf54525b9">
-  <link rel="stylesheet" href="reviews.css?v=255e92ecb70b">
-  <link rel="stylesheet" href="cart.css?v=58f37690bb18">
-  <script src="cart.js?v=dd5a06baaa0a" defer></script>
+  <link rel="stylesheet" href="style.css?v=4eb29f9c8c23">
+  <link rel="stylesheet" href="mystery-box.css?v=55e7cfc59f84">
+  <link rel="stylesheet" href="reviews.css?v=9e67523be16b">
+  <link rel="stylesheet" href="cart.css?v=3fc2d33f24f8">
+  <script src="cart.js?v=03606d5125d6" defer></script>
   <script src="reviews.js?v=88239c360025" defer></script>
   <script src="mystery-box.js?v=bb5ddf6bb521" defer></script>
   <script src="script.js?v=2499841e9593" defer></script>
@@ -132,7 +139,7 @@
     </section>
     <section class="about-section section-space" id="about" aria-labelledby="about-title"><button type="button" id="story-art" class="about-art" aria-label="Play the ocean illustration. Hover or tap to animate waves and fish." aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" class="story-ocean" viewBox="0 0 380 384" width="380" height="384" aria-hidden="true" focusable="false"><defs><linearGradient id="story-sky" x2="0" y2="1"><stop stop-color="#dcf4ef"/><stop offset="1" stop-color="#9ad9df"/></linearGradient></defs><path fill="url(#story-sky)" d="M0 0h380v384H0z"/><circle cx="242" cy="106" r="52" fill="#ffb098"/><g fill="none" stroke="#5398a5" stroke-width="2" stroke-linecap="round"><path d="m66 90 9-6 9 6m0 0 9-6 9 6m40-30 7-5 7 5m0 0 7-5 7 5"/></g><path class="story-wave story-wave-back" d="M-30 178Q-15 170 0 161q88-48 180-2t200 1Q395 154 410 148V414H-30Z" fill="#74c3ce"/><path class="story-wave story-wave-middle" d="M-30 225Q-15 216 0 208q98-55 189-10t191 0Q395 192 410 185V414H-30Z" fill="#3c8dad"/><path class="story-wave story-wave-front" d="M-30 280Q-15 271 0 264q95-49 192-11t188-2Q395 244 410 238V414H-30Z" fill="#164b69"/><g class="story-water-glints" fill="none" stroke="#c1eeee" stroke-width="2" opacity=".7"><path d="M22 187q55-23 103-9m102 52q61 16 102-5M42 284q42-18 87-9"/><circle cx="57" cy="224" r="5"/><circle cx="69" cy="205" r="3"/><circle cx="326" cy="272" r="4"/></g><g fill="#bce8df"><g class="story-fish story-fish-one"><path d="M189 225q17-15 34 0-17 15-34 0l-9-9v18Z"/></g><g class="story-fish story-fish-two"><path d="M232 246q13-11 27 0-14 11-27 0l-7-7v14Z"/></g></g><g fill="none" stroke="#8fcab9" stroke-width="6" stroke-linecap="round"><path d="M318 360q-19-30-8-62t-1-32m23 94q21-36 8-65"/></g><g fill="none" stroke="#f6a18a" stroke-width="6" stroke-linecap="round"><path d="M55 360v-39l-17-18m17 32 22-21m-22 7v-31m-17 16v-17m39 26v-16"/></g><path d="m265 324 5-12 5 12 13 2-11 8 2 13-10-7-12 5 4-12-9-8Z" fill="#ffb098"/></svg>
 <span class="art-caption">A FRESH TAKE ON<br>THE EVERYDAY.</span></button><div class="about-copy"><span class="eyebrow">OUR STORY</span><h2 id="about-title">For full schedules.<br>And fuller hearts.</h2><p>Meet Tide &amp; Table, an online food delivery restaurant designed for college students. We believe a meal between classes should feel like a breath of fresh sea air: easy, comforting, and a little uplifting.</p><p>From Taiwanese favorites to Japanese noodles and sweet treats, our menu brings a little variety to your everyday routine. No dining room, no waiting in line. Just delicious food delivered straight to your campus.</p><a class="text-button" href="#menu">Meet your next comfort meal <span aria-hidden="true">↗</span></a></div></section>
-    <section class="contact-section section-space" id="contact" aria-labelledby="contact-title"><div><span class="eyebrow">DROP US A LINE</span><h2 id="contact-title">We're all ears.</h2><p>Have an idea, a craving, or a little feedback?<br>We'd love to hear it.</p><span class="demo-label">CONTACT FORM</span></div><form id="contact-form"><div class="form-row"><label for="name">Your name<input class="w3-input" id="name" name="name" autocomplete="name" maxlength="80" placeholder="Alex" required></label><label for="email">Email address<input class="w3-input" id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="alex@example.com" required></label></div><label for="message">What's on your mind?<textarea class="w3-input" id="message" name="message" rows="3" maxlength="1200" placeholder="A little food for thought…" required></textarea></label><button type="submit" class="button primary">Preview your message <span aria-hidden="true">↗</span></button><p id="form-status" role="status" aria-live="polite"></p></form></section>
+    <section class="contact-section section-space" id="contact" aria-labelledby="contact-title"><div><span class="eyebrow">DROP US A LINE</span><h2 id="contact-title">We're all ears.</h2><p>Have an idea, a craving, or a little feedback? We'd love to hear it.</p><span class="demo-label">CONTACT FORM</span></div><form id="contact-form"><div class="form-row"><label for="name">Your name<input class="w3-input" id="name" name="name" autocomplete="name" maxlength="80" placeholder="Alex" required></label><label for="email">Email address<input class="w3-input" id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="alex@example.com" required></label></div><label for="message">What's on your mind?<textarea class="w3-input" id="message" name="message" rows="3" maxlength="1200" placeholder="A little food for thought…" required></textarea></label><button type="submit" class="button primary">Preview your message <span aria-hidden="true">↗</span></button><p id="form-status" role="status" aria-live="polite"></p></form></section>
     <footer><img class="coral-decoration footer-coral-left" src="images/coral-garden.svg" alt="" width="250" height="210" aria-hidden="true"><img class="coral-decoration footer-coral-right" src="images/coral-garden.svg" alt="" width="250" height="210" aria-hidden="true"><svg class="footer-wave" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27Q170 70 350 30T700 28T1000 26V70H0Z" fill="#3c8dad" fill-opacity=".4"/><path d="M0 43Q170 10 350 45T700 43T1000 40V70H0Z" fill="#164b69"/></svg><div class="footer-top"><a href="#home" class="footer-brand">Tide &amp; Table<span>CAMPUS FOOD DELIVERY</span></a><p><span>Take a break.</span> <span>Catch a good tide.</span></p><div class="treasure-area"><span>Missed a little ocean treasure?<br>Try this seashell.</span><button id="footer-treasure" class="treasure-button footer-treasure" data-treasure-trigger type="button" aria-label="Explore the ocean treasure seashell" title="A little ocean mystery"><img src="images/ocean-shell.svg" alt="" width="48" height="48"></button></div></div><div class="footer-bottom"><span>© 2026 Tide &amp; Table</span><span>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank" rel="noopener noreferrer">w3.css</a></span></div></footer>
   </main>
   <dialog id="ocean-reviews-dialog" class="ocean-reviews-dialog" aria-labelledby="review-food-name"><button class="dialog-close" type="button" aria-label="Close Ocean Reviews">×</button><div class="review-dialog-header"><img id="review-food-photo" alt="" width="100" height="100"><div><span class="eyebrow">OCEAN REVIEWS</span><h2 id="review-food-name">Ocean Reviews</h2><div id="review-food-summary" class="review-food-summary"></div></div></div><div id="rating-distribution" class="rating-distribution" aria-label="Rating distribution"></div><label class="review-sort">Sort reviews<select id="review-sort"><option value="recent">Most Recent</option><option value="highest">Highest Rating</option><option value="lowest">Lowest Rating</option></select></label><p id="reviews-status" class="reviews-status" role="status" aria-live="polite"></p><button id="reviews-retry" class="text-button" type="button" hidden>Try again</button><div id="review-list"></div><nav id="review-pagination" class="review-pagination" aria-label="Review pages"></nav><p class="review-eligibility-note">Only guests with a completed order can write a review using their private order link.</p></dialog>

@@ -26,7 +26,7 @@ class Element{
   focus(){this.focused=true;}
   reset(){}
 }
-function screen(){
+function screen(billAdjustment=0){
   const nodes=new Map();const get=id=>{if(!nodes.has(id))nodes.set(id,new Element(id));return nodes.get(id);};
   const listeners=new Map();const stored=new Map();
   const window={matchMedia:()=>({matches:true}),addEventListener:(name,fn)=>{const handlers=listeners.get(name)||[];handlers.push(fn);listeners.set(name,handlers);},dispatchEvent:event=>(listeners.get(event.type)||[]).forEach(fn=>fn(event))};
@@ -35,7 +35,7 @@ function screen(){
   const quoteFor=payload=>{
     const items=payload.items.map(item=>({...item,name:menu.find(food=>food.id===item.id).name,unit_price_cents:menu.find(food=>food.id===item.id).price*100,subtotal_cents:menu.find(food=>food.id===item.id).price*100*item.quantity}));
     const subtotal=items.reduce((sum,item)=>sum+item.subtotal_cents,0);
-    return {items,subtotal_cents:subtotal,discount_cents:0,delivery_fee_cents:4000,total_cents:subtotal+4000,coupon_code:'',fingerprint:'a'.repeat(64)};
+    return {items,subtotal_cents:subtotal,discount_cents:0,delivery_fee_cents:4000,total_cents:subtotal+4000+billAdjustment,coupon_code:'',fingerprint:'a'.repeat(64)};
   };
   const context=vm.createContext({window,document:{getElementById:get,createElement:()=>new Element(),querySelectorAll:selector=>selector==='[data-cart-count]'?[get('badge')]:[...nodes.values(),...get('cart-items').querySelectorAll()]},localStorage:{getItem:key=>stored.get(key)||null,setItem:(key,value)=>stored.set(key,value),removeItem:key=>stored.delete(key)},Event,crypto:require('node:crypto').webcrypto,AbortController,setTimeout,clearTimeout,
     fetch:async(route,options)=>{
@@ -104,4 +104,15 @@ test('Public cart resolves its APIs, images and private-review links outside the
   assert.ok(app.routes.includes('api/orders.php'));
   assert.equal(app.get('open-review-link').href,'http://localhost:8890/review.html#token='+'a'.repeat(64));
   assert.equal(app.get('order-confirmation').hidden,false);
+});
+
+test('Only the displayed final bill rounds to whole dollars in review and confirmation',async()=>{
+  for(const [adjustment,expected] of [[49,'140'],[50,'141'],[99,'141']]){
+    const app=screen(adjustment);await tick();app.cart.add(1);
+    await app.get('checkout-form').events.submit({preventDefault(){}});
+    assert.match(app.get('review-totals').innerHTML,new RegExp('<div class="total"><dt>Order total</dt><dd>NT\\$'+expected+'</dd>'));
+    await app.get('place-order').events.click();
+    assert.match(app.get('confirmation-totals').innerHTML,new RegExp('<div class="total"><dt>Order total</dt><dd>NT\\$'+expected+'</dd>'));
+    assert.equal(app.payload().fingerprint,'a'.repeat(64),'The server quote is submitted unchanged');
+  }
 });

@@ -503,3 +503,132 @@ Tide & Table — Phase II
    CSS 規則及宣告解析、JavaScript 語法、375 / 1024 / 1366px 欄數套用順序已檢查。
    Browser 環境連線仍失敗，三種尺寸實際畫面與不同瀏覽器視覺一致性尚未驗收。
    修改前程式備份：/private/tmp/tide-ui-unification-before/。
+
+27. 全站正文層級統一（2026/11/27）
+   CSS 共用變數：--body-copy-size、--lead-copy-size、--support-copy-size、--body-copy-leading、--copy-width。
+   桌面正文 17px / 引言 18px；平板與手機正文 16px / 引言 17px；輔助說明 14px。
+   同層級正文 weight 400、行高 1.65；輔助資訊行高 1.6。原字型家族與品牌配色保留。
+   首頁 Hero、About、Contact、Ocean Favorites 引言、Ocean Mystery Box 正文／規則／獎勵、
+   購物車與評論頁介紹、評論內容、照片放大說明、彩蛋及訊息對話框均依層級同步調整。
+   字級變數以現有 1199px 與 600px 斷點切換；移除原本 9–14px 的競爭性正文覆寫。
+   文字區塊最大 56ch 並受可用寬度限制，移除 Hero 平板 300px／寶箱 380px 的窄幅限制。
+   聯絡介紹移除強制 br，讓放大後的正文依裝置自然換行。
+   主標題 h1/h2/h3 的所有既有 CSS 宣告均逐條比對保留。
+   餐點描述字級與三行展開規則完全保留：桌面仍 15px、手機仍 16px，沒有透過縮小描述統一比例。
+   修改 style.css、mystery-box.css、reviews.css、cart.css、index.html、cart.html、review.html、readme.txt。
+   PHP、JavaScript、資料庫、購物車儲存及後台權限邏輯未修改。
+   互動回歸 12 / 12 通過；部署與 API 檢查 7 / 7 通過。
+   375 / 1024 / 1366px CSS 變數套用檢查：正文 16 / 16 / 17px，引言 17 / 17 / 18px。
+   主標題及餐點描述原樣保留比對通過；真實瀏覽器視覺仍受 Browser 環境連線問題限制。
+   修改前備份：/private/tmp/tide-body-type-before/。
+
+28. 左側導覽字級（2026/11/27）
+   導覽項目由 13px 放大至 17px、字重 600；圖示 23px，點擊高度至少 52px。
+   微調項目內距與間距，長標籤自然換行；側欄寬度、主內容及導覽互動不變。
+   修改 style.css、index.html（資源版本）、readme.txt；既有菜單互動測試 3 / 3 通過。
+
+   第 28 節的導覽放大已依使用者要求撤回：恢復原 13px 字級、21px 圖示及原有粗細／間距。
+
+29. 全站雙向視覺比例調整與實際 WebKit 驗收（2026/11/27，取代先前漸進式字級設定）
+   本次只調整前台 CSS 與 HTML 資源版本，PHP／MySQL／JavaScript 功能邏輯及餐點資料不變。
+   Hero h1 的所有原有宣告逐條比對保留；沒有新增 zoom 或整個區塊的 transform:scale。
+
+   共用規格：功能區標題桌面 40px、平板 38px、手機 36px；餐點名稱 22px。
+   Hero 介紹 20px；餐點描述及各區主要介紹 18px；一般說明 16px；次要資訊 14px。
+   側欄導覽 15px / weight 500；主要按鈕 16px、至少 48px 高、8px 圓角。
+   正文行高 1.6；餐點描述 1.55。表單標籤／輸入框 16px，輸入框至少 48px 高。
+   保留 Logo 字樣與插畫字樣的原有品牌設計，不將整個區塊等比例放大或縮小。
+
+   Our Menu：仍是桌面三欄、每頁六道；照片 2:1、object-fit:cover、可放大查看。
+   卡片間距 20px、內距 16px，收緊描述、評論及底部間距，保留完整內容及 Read More。
+   一般桌面價格／按鈕同列；993–1199px 三欄較窄，統一將底部價格與按鈕上下排列，
+   保留 16px 按鈕字並避免部分卡片換行、部分卡片同列造成高度不一致。
+   此窄幅斷點以一個海星搭配實際評分／數量呈現，保留完整可存取評分與評論操作。
+   手機分頁 44px，避免 Next 被擠至單獨下一行；頁尾預留浮動購物車空間，避免遮住連結。
+   各功能區沿用一致內容寬度及左右對齊，垂直留白桌面 64px、手機 56px。
+   首頁、人氣餐點、寶箱、故事及聯絡區同步調整文字／控制項與容器，沒有新增裝飾。
+
+   本次修改：style.css、reviews.css、mystery-box.css、cart.css、index.html、cart.html、review.html、readme.txt。
+   新增驗收附件：output/ui-review/375-overview.png、1024-overview.png、1366-overview.png、report.json、README.txt。
+   內建 Browser 仍有連線環境問題；改以獨立、非持久化系統 WebKit 視窗進行實際版面檢查。
+   三種寬度從首頁逐段捲至頁尾，共 25 張互相重疊的視窗截圖，整合成三張檢查圖。
+   三尺寸皆無水平溢出；三欄每列的卡片高度、價格與按鈕位置的誤差小於 1px。
+   實際點擊照片放大、加購物車通知、Read More / Read Less，三尺寸檢查全部成功。
+   測試只在隔離瀏覽器中加入並還原暫時購物車項目，沒有動到使用者購物車、訂單或正式餐點。
+   測試視窗關閉動畫以便穩定比對版面；沒有把模擬 DOM 檢查充當瀏覽器畫面驗收。
+   目前人氣餐點為空的正式狀態已檢查；有餐點的排行卡片由既有回歸測試驗證。
+   全站功能回歸 45 / 45 通過；Hero 主標題、功能 JavaScript 雜湊與最終資源版本檢查通過。
+   這是 WebKit 的實際尺寸檢查，未宣稱已完成所有瀏覽器及所有實體裝置驗收。
+   變更前備份：/private/tmp/tide-design-system-before/。
+
+30. 後台側欄、篩選、手機欄位與帳單顯示（2026/11/27）
+   依使用者確認：只將折扣與運費計算完成後的最終應付總額四捨五入成整數。
+   例如 NT$98.50 顯示 NT$99，NT$98.49 顯示 NT$98。
+   單價、小計、折扣、API 原始金額、資料庫及訂單重送指紋仍保留原本的分計算。
+   前台確認訂單／成功帳單與後台訂單列表／明細的最終總額採相同顯示規則。
+
+   後台：桌面固定左側導覽；992px 以下收合為手機選單，支援關閉遮罩與 Escape。
+   Dashboard、Orders、Reviews、View Website、Log out 保留，沒有顧客購物車操作。
+   View Website 改為明確外框按鈕；後台正文 18px、標籤／輸入／按鈕 16px。
+   頁尾沿用前台的海浪、珊瑚、品牌及配色，文案配合 ADMIN CENTER。
+   Orders 增加搜尋訂單編號／姓名／電話與狀態篩選；以預備陳述查詢，分頁保留條件。
+   移除列表頁重複的 Menu dashboard 連結；訂單明細仍可回 All orders。
+   Reviews 使用 Search reviews 短提示，完整搜尋範圍寫在可換行的欄位說明中。
+   下拉選單統一尺寸與本機 SVG 箭頭，沿用原有 CSP，沒有放寬安全設定。
+   登入、登出、Session 與 CSRF 後端權限檢查沿用原本實作。
+
+   首頁：依本次最新要求，帶 page 參數的重新整理／換頁直接定位菜單開頭，
+   手機預留固定導覽高度，沒有從舊位置平滑向上捲動；首次純首頁仍由 Home 開始。
+   既有分類、搜尋、排序、每頁六道、購物車及優惠碼保留。
+
+   修改檔案：
+   admin/navigation.php — 共用側欄與手機導覽 HTML。
+   admin/center.css — 桌面側欄、手機面板、View Website 按鈕。
+   admin/admin.js — 手機開關、遮罩、Escape、鍵盤焦點控制。
+   admin/admin.css — 正文字級、表單、側欄內容對齊、手機排版及頁尾。
+   admin/bootstrap.php — 登入後側欄版型、共用頁尾及自動更新資源版本。
+   admin/footer.php（新增）— 與前台一致的海洋主題頁尾。
+   admin/orders.php — 篩選、搜尋、條件分頁與整數總額顯示，移除冗餘返回連結。
+   admin/reviews.php — 手機短提示與可換行搜尋說明。
+   config/ordering.php — 新增 whole_bill_amount，僅供顯示，原始金額計算不變。
+   cart.js — 最終帳單總額整數顯示。
+   index.html — 菜單定位與購物車腳本版本。
+   cart.html、review.html — 購物車腳本版本。
+   images/select-chevron.svg（新增）— 相同來源的下拉箭頭。
+   tests/cart-ui.test.cjs、tests/orders.test.cjs — 前後台金額邊界與原金額保留測試。
+   tests/menu-ui.test.cjs — 分頁／重新整理即時菜單定位測試。
+   tests/center.test.cjs — 搜尋、狀態篩選、SQL 輸入、權限與共用導覽檢查。
+   readme.txt；output/admin-ui-review/ — 修改與實際尺寸驗收紀錄。
+
+   驗證：完整原有及新增功能回歸 46/46 通過；新增 PHP 四捨五入邊界測試通過。
+   最後針對本次邏輯的 11/11 項測試通過（包含上述 PHP 邊界測試）。
+   實際 WebKit 驗證後台兩頁 × 375/1024/1366px，無水平溢出、JS 或 CSP 錯誤。
+   手機導覽可開／關，搜尋完整說明可見，後台無 Cart；實際檢查頁尾。
+   前台三種寬度皆正確載入第 2 頁的六道餐點、標記第 2 頁並定位到菜單開頭。
+   整合測試使用獨立暫存資料並自動清理；沒有清除正式購物車、資料或修改連接埠。
+
+   手動驗證：
+   1. 開啟 http://localhost:8890/index.html?page=2，確認停在菜單，第 2 頁被選取。
+   2. 在購物車 Review Order 查看套用折扣後的 Order total，確認無小數點。
+   3. 開啟 http://localhost:8890/admin/center.php，登入後選 Orders，測試狀態及搜尋。
+   4. 在手機寬度按右上角選單，確認 View Website 與 Log out 為明確按鈕。
+   5. 選 Reviews，確認搜尋欄提示與 Food name or review text 完整說明。
+   備份：/private/tmp/tide-admin-polish-before/。
+
+31. 前後台餐點卡片一致性（2026/11/27）
+   後台以目前前台卡片為視覺基準：相同內容左右邊界、卡片欄寬與 20px 間距、
+   相同 2:1 圖片、10px 圖片內縮／8px 圓角、16px 內容內距、22px 名稱與 18px 描述。
+   分類使用同一 card-category；描述灰色 #536970、行高 1.55。
+   價格共用 food-price 淡紅底標籤，移至卡片底部，與 Edit / Delete 操作同區。
+   宣傳標語前後台統一灰色 #657874、14px、粗體 700。
+   後台保留完整描述、資料與操作；圖片路徑保留在可展開的 Image details 中。
+   桌面 993px 起三欄、601–992px 兩欄、600px 以下一欄；較窄卡片底部可換行。
+   後台管理卡片不使用進場動畫，避免大量項目延遲出現。
+
+   修改：style.css、admin/admin.css、admin/index.php、index.html／cart.html／review.html（CSS 版本）、readme.txt。
+   驗證：PHP 語法檢查與原有餐點 CRUD、權限、分頁 6/6 項測試通過。
+   隔離 WebKit 實際量測前後台 × 375/1024/1366px：欄寬、照片比例、
+   名稱／描述／標語／價格字級與顏色一致，無水平溢出、JS 或 CSP 錯誤。
+   詳細量測：output/card-consistency/report.json。
+   隔離視窗截圖的部分卡片未完成繪製，因此本次不將該截圖列為完整外觀驗收附件。
+   備份：/private/tmp/tide-card-consistency-before/。
