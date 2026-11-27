@@ -86,14 +86,14 @@ function syncSidebar() {
 function closeMenu(restore = true) {
   sidebar.classList.remove('open');overlay.hidden=true;
   $('open-nav').setAttribute('aria-expanded','false');document.body.classList.remove('nav-open');
-  if(restore && previousMenuFocus && mobileQuery.matches) previousMenuFocus.focus();
+  if(restore && previousMenuFocus && mobileQuery.matches) previousMenuFocus.focus({preventScroll:true});
   syncSidebar();
 }
 function openMenu() {
   previousMenuFocus=document.activeElement;sidebar.inert=false;
   sidebar.classList.add('open');overlay.hidden=false;
   $('open-nav').setAttribute('aria-expanded','true');document.body.classList.add('nav-open');
-  $('close-nav').focus();
+  $('close-nav').focus({preventScroll:true});
 }
 $('open-nav').addEventListener('click',openMenu);
 $('close-nav').addEventListener('click',() => closeMenu());

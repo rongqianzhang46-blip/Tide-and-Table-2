@@ -1,5 +1,5 @@
 .center-header{background:linear-gradient(180deg,#e8f5f4,#d9eceb);border-bottom:1px solid #bddbd7;padding:20px var(--admin-inset);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.center-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.center-top{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%}
 .center-brand{display:flex;gap:10px;align-items:center;font:22px/1.2 Georgia,serif;min-width:0}
 .center-brand img{flex:0 0 36px;width:36px;height:36px}
 .center-brand small{display:block;margin-top:6px;font:10px/1.4 "Segoe UI",sans-serif;letter-spacing:1.5px}

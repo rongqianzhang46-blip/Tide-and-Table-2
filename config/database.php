@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// MAMP 本機專題設定；不同電腦可透過環境變數覆寫。
+// Configure database access through environment variables.
 function database(): PDO
 {
     static $connection = null;
@@ -10,11 +10,13 @@ function database(): PDO
     }
 
     $host = getenv('TIDE_DB_HOST') ?: '127.0.0.1';
-    $port = getenv('TIDE_DB_PORT') ?: '8891';
+    $port = getenv('TIDE_DB_PORT') ?: '3306';
     $name = getenv('TIDE_DB_NAME') ?: 'tide_and_table';
-    $user = getenv('TIDE_DB_USER') ?: 'root';
+    $user = getenv('TIDE_DB_USER') ?: 'tide_app';
     $password = getenv('TIDE_DB_PASSWORD');
-    $password = $password === false ? 'root' : $password;
+    if ($password === false || $password === '') {
+        throw new RuntimeException('TIDE_DB_PASSWORD must be set.');
+    }
 
     $connection = new PDO(
         "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",

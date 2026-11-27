@@ -56,3 +56,6 @@
 
 /* Preserve readable controls in the narrow three-column desktop layout. */
 @media(min-width:993px) and (max-width:1199px){.card-rating .starfish-icon:not(:first-child){display:none}.food-card-footer{flex-direction:column;align-items:stretch;gap:8px}.food-card-footer .food-price{align-self:flex-start}.food-card-footer .button{flex:none;max-width:none;width:100%;min-width:0;white-space:nowrap}}
+
+.nav-caption{font-size:10px;letter-spacing:.8px;white-space:nowrap}
+@media(max-width:992px){.sidebar-top{display:flex;align-items:center;justify-content:center}.sidebar-top .brand{justify-content:center}.close-nav{left:auto;right:-20px;top:50%;transform:translateY(-50%)}}

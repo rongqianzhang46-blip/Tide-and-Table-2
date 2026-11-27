@@ -1,48 +1,31 @@
 Tide & Table — Phase II
 目前階段：20 道動態餐點、管理員管理、訪客訂餐與 Ocean Reviews
 
-1. 本機執行環境
-   Apache: MAMP, Port 8890
-   PHP: 8.3.36
-   PHP 執行檔: /Applications/MAMP/bin/php/php8.3.36/bin/php
-   MySQL Server: 8.0.46, Port 8891
-   MySQL Client: /Applications/MAMP/Library/bin/mysql80/bin/mysql
-   Database Host: 127.0.0.1
-   Database Name: tide_and_table
-   Database Username: root
-   Database Password: root（已確認；專題本機測試用途）
-   Document Root: /Users/zhangrongxi/Desktop/Tide-and-Table-2
-   不需另外安裝 PHP / MySQL，也不需更動目前的 Port。
+1. Docker Compose 本機啟動（不需 MAMP）
+   需求：Docker Engine 與 Docker Compose v2。
+   若尚未有 .env，執行 cp .env.example .env，再設定 TIDE_DB_PASSWORD 與
+   TIDE_MYSQL_ROOT_PASSWORD 兩個不同且自行產生的本機密碼；勿將 .env 提交。
+   本工作目錄已有未追蹤的本機 .env，可直接啟動；可自行替換其中的密碼。
+   啟動：docker compose up --build -d
+   狀態：docker compose ps
+   服務紀錄：docker compose logs -f web db（Ctrl+C 只結束紀錄檢視）
+   網站預設為 http://localhost:8080/；可在 .env 設定 WEB_PORT 更換主機連接埠。
+   MySQL 僅在 Compose 內部網路提供服務，不會公開主機連接埠。
 
-2. 啟動與資料庫匯入
-   本機已完成資料庫及管理員遷移，不需再次匯入。
-   啟動 MAMP 的 Apache 與 MySQL 後即可使用網站。
-   全新環境：在 phpMyAdmin 匯入 database.sql，建立完整結構、目前完整的 20 道餐點
-   與測試管理員。phpMyAdmin: http://localhost:8890/phpMyAdmin/
-   若只需升級上一階段現有 foods 資料表，可匯入 database-admin.sql。
-   此遷移建立 admins 與 foods.deleted_at，不會刪除任何既有餐點。
-   升級餐點管理階段至訂餐階段：匯入 database-orders.sql（本機已完成）。
-   升級至評價系統：先備份，再匯入 review_system_migration.sql（本機已完成）。
-   全新安裝只需完整 database.sql，已包含三張評價資料表，不含假評論。
-   重複匯入不覆寫既有管理員密碼或相同 ID 的餐點內容。
-   調整連線：config/database.php，或設定 TIDE_DB_HOST、TIDE_DB_PORT、
-   TIDE_DB_NAME、TIDE_DB_USER、TIDE_DB_PASSWORD 環境變數。
-   images/uploads/ 必須允許 Apache 執行使用者寫入，並保留其中的 .htaccess。
-   本機 Apache 使用目前使用者執行，且支援此目錄的 .htaccess。
-
-3. 網址與管理員帳號
-   首頁: http://localhost:8890/index.html
-   購物車與結帳: http://localhost:8890/cart.html
-   訂單管理: http://localhost:8890/admin/orders.php
-   評論管理: http://localhost:8890/admin/reviews.php
-   評價頁: http://localhost:8890/review.html（需使用訂單專屬連結中的 Token）
-   公開餐點 API: http://localhost:8890/api/foods.php
-   管理員登入: http://localhost:8890/admin/login.php
-   管理員後台: http://localhost:8890/admin/index.php
-   Username: president
-   Password: dsz524
-   此為專題測試帳密；MySQL root 帳密與網站管理員帳密是不同用途。
-   所有網站功能需透過 Apache；不可只用 Finder 雙擊 index.html。
+2. 初次資料初始化與資料持久性
+   第一次建立 MySQL 資料目錄時，Compose 會自動匯入 database.sql，
+   建立完整資料表、20 道種子餐點與原有測試管理員；不需手動匯入 SQL。
+   可用 curl -fsS http://localhost:8080/api/foods.php 確認資料庫 API；
+   成功時回傳 JSON。也可執行 docker compose ps 確認 web 為 running、db 為 healthy。
+   其他網址：/cart.html、/review.html、/admin/center.php。
+   專案已提供測試管理員帳號；其登入資料沿用本文件原有的測試帳號設定。
+   MySQL 資料與後台上傳圖片分別保存在 mysql_data、uploaded_images Docker volumes；
+   docker compose down 停止並移除容器，但會保留這些資料。
+   停止：docker compose down。重新啟動：docker compose up -d。
+   docker compose down -v 會永久刪除資料庫及上傳圖片，除非要重置資料，否則不要執行。
+   若更新 PHP／網站程式，請重新執行 docker compose up --build -d。
+   環境變數 TIDE_DB_HOST、TIDE_DB_PORT、TIDE_DB_NAME、TIDE_DB_USER、
+   TIDE_DB_PASSWORD 可用於其他部署方式；本機上傳目錄由 Docker 持久化管理。
 
 4. 管理員操作
    a. 在登入頁輸入上述測試帳密，按 Log in。

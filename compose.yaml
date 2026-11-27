@@ -1,0 +1,43 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      TIDE_DB_HOST: db
+      TIDE_DB_PORT: 3306
+      TIDE_DB_NAME: ${TIDE_DB_NAME:-tide_and_table}
+      TIDE_DB_USER: ${TIDE_DB_USER:-tide_app}
+      TIDE_DB_PASSWORD: ${TIDE_DB_PASSWORD:?Set TIDE_DB_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploaded_images:/var/www/html/images/uploads
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${TIDE_DB_NAME:-tide_and_table}
+      MYSQL_USER: ${TIDE_DB_USER:-tide_app}
+      MYSQL_PASSWORD: ${TIDE_DB_PASSWORD:?Set TIDE_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${TIDE_MYSQL_ROOT_PASSWORD:?Set TIDE_MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot --password="$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  uploaded_images:
