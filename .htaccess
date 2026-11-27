@@ -1,0 +1,13 @@
+# Dynamic menu pages must revalidate their HTML and application assets.
+# This affects only this project; it does not change MAMP ports or services.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|js|css)$">
+        Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+    </FilesMatch>
+    <Files "review.html">
+        Header set Cache-Control "no-store"
+        Header set Referrer-Policy "no-referrer"
+        Header set X-Content-Type-Options "nosniff"
+        Header set X-Frame-Options "DENY"
+    </Files>
+</IfModule>

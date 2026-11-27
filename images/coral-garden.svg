@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 210" fill="none">
+  <!-- 扇形珊瑚與鹿角珊瑚，以圓角枝條呼應網站柔和配色。 -->
+  <g stroke="#eda3a5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 200Q80 137 51 60M76 168Q43 151 17 105M75 148Q105 121 111 76M69 122Q34 104 25 66M61 91Q83 67 78 29"/>
+    <path d="M40 142 13 137M28 124 27 100M47 112 20 110M42 101 47 79M56 74 35 38M49 58 55 33M80 127 101 124M94 108 88 87M103 93 126 80M68 73 66 48M79 53 97 37M75 153 58 132"/>
+  </g>
+  <g stroke="#ee917a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M148 200V138l-30-35V72M148 159l35-34v-25M148 139V79l-25-28V29M148 109l23-25V52M183 125l29-20V78"/>
+    <path d="m118 101-22-9V71m27-20-20-10m45 45 17-5m6-14 18-10V39m23 65 18-4V83"/>
+  </g>
+  <g stroke="#ffd2b9" stroke-width="3" stroke-linecap="round" opacity=".9">
+    <path d="M145 191v-44m-1-14V88m-23 9V77m65 41v-15m-60-56V34m47 45V58m42 40V82"/>
+  </g>
+  <g stroke="#b3c6ac" stroke-width="9" stroke-linecap="round">
+    <path d="M204 201q-12-27 0-54m6 44q24-14 23-37m-27 22q-18-12-16-32"/>
+  </g>
+  <path d="M50 205q67-14 176-2" stroke="#d2cdb5" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#f7c5ad"><circle cx="35" cy="195" r="4"/><circle cx="235" cy="195" r="3"/></g>
+</svg>

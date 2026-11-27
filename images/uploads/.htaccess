@@ -1,0 +1,7 @@
+Options -Indexes -ExecCGI
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|cgi|pl|py|sh|shtml)(\.|$)">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(jpg|jpeg|png|webp)$">
+    SetHandler none
+</FilesMatch>

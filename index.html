@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164b69">
+  <meta name="description" content="Meet Tide & Table, an ocean-inspired virtual restaurant made for campus life. Explore comforting dishes and discover a little ocean luck.">
+  <title>Tide & Table — Campus Food Delivery</title>
+  <link rel="icon" href="images/tide-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/w3.css">
+  <link rel="stylesheet" href="style.css?v=676cb29290dd">
+  <link rel="stylesheet" href="mystery-box.css?v=f661f8a8044c">
+  <link rel="stylesheet" href="reviews.css?v=f3dd5d2d626b">
+  <link rel="stylesheet" href="cart.css?v=184840ca2fd6">
+  <script src="cart.js?v=6dae74cddf5e" defer></script>
+  <script src="reviews.js?v=f624fc88b7d5" defer></script>
+  <script src="mystery-box.js?v=624f6b53f06e" defer></script>
+  <script src="script.js?v=fdc20b100856" defer></script>
+</head>
+<body class="w3-content">
+  <a class="skip-link" href="#menu">Skip to menu</a>
+  <!-- 保留 Nature Portfolio 的桌面側欄、行動選單與遮罩架構。 -->
+  <nav class="w3-sidebar w3-collapse" id="mySidebar" aria-label="Main navigation">
+    <div class="sidebar-top">
+      <a class="brand" href="#home" aria-label="Tide and Table home"><img src="images/tide-mark.svg" width="48" height="48" alt=""><span>Tide &amp; Table<small>CAMPUS FOOD DELIVERY</small></span></a>
+      <button class="icon-button close-nav" aria-label="Close menu" id="close-nav">×</button>
+    </div>
+    <div class="nav-caption">A LITTLE TASTE OF ESCAPE</div>
+    <div class="w3-bar-block nav-links">
+      <a href="#home" class="w3-bar-item active"><span aria-hidden="true">⌂</span>Home<span class="nav-dot" aria-hidden="true"></span></a>
+      <a href="#menu" class="w3-bar-item"><span aria-hidden="true">▦</span>Our menu<span class="nav-dot" aria-hidden="true"></span></a>
+      <a href="#ocean-favorites" class="w3-bar-item"><span aria-hidden="true">≈</span>Ocean Favorites<span class="nav-dot" aria-hidden="true"></span></a>
+      <a href="#ocean-mystery-box" class="w3-bar-item"><span aria-hidden="true">✧</span>Ocean Mystery Box<span class="nav-dot" aria-hidden="true"></span></a>
+      <a href="#about" class="w3-bar-item"><span aria-hidden="true">≈</span>Our story<span class="nav-dot" aria-hidden="true"></span></a>
+      <a href="#contact" class="w3-bar-item"><span aria-hidden="true">✉</span>Contact us<span class="nav-dot" aria-hidden="true"></span></a>
+    </div>
+    <div class="sidebar-bottom"><span class="status-dot"></span> An online-only restaurant</div>
+  </nav>
+  <div class="w3-overlay" id="myOverlay" hidden></div>
+  <header class="mobile-header"><button id="open-nav" class="icon-button" aria-label="Open menu" aria-expanded="false" aria-controls="mySidebar">☰</button><a href="#home">Tide &amp; Table</a><a href="#menu" aria-label="Explore menu">↗</a></header>
+  <main class="w3-main" id="main-content">
+    <div class="topline"><span>GOOD FOOD, ON YOUR WAVELENGTH.</span><span><span class="status-dot"></span> Made for campus life</span></div>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy"><span class="eyebrow">YOUR NEXT STUDY BREAK, SORTED</span><h1 id="hero-title">A wave of flavor,<br>right to your <em>campus.</em></h1><p class="hero-description"><span>Dive into tasty bites and refreshing drinks, delivered straight to your campus. Your perfect study break is just a click away.</span></p><a class="button primary" href="#menu">Dive Into Our Menu <span aria-hidden="true">↗</span></a><div class="ocean-clue"><button id="treasure-hint" type="button" aria-controls="treasure" aria-describedby="treasure-clue"><span aria-hidden="true">✧</span> Psst… The ocean is hiding a little reward!</button><p id="treasure-clue" role="status" aria-live="polite">A hidden treasure awaits. Can you find it?</p><p id="storage-note" class="small-note" hidden></p></div></div>
+      <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-photo hero-illustration"><img src="images/hero-ocean.png" alt="Ocean food delivery illustration with a smiling whale, waves, and a lighthouse" width="1254" height="1254"></div><span class="hero-sticker">Your Campus<br>Cravings,<br><em>Delivered.</em></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" class="hero-fish fish-school" width="220" height="110" role="group" aria-label="Interactive ocean fish" focusable="false"><g class="fish-school-zone" data-fish-school="" tabindex="0" role="button" aria-label="Animate this school of fish" aria-pressed="false"><rect class="school-hit" x="0" y="0" width="220" height="110" rx="8" fill="transparent" /><g class="fish-school-motion"><g class="school-fish"><g class="fish-swimmer"><path d="M21 41q28-25 55 0-27 25-55 0L6 27v28Z" fill="#3c8dad" opacity=".5" /><circle cx="65" cy="39" r="2" fill="#164b69" /></g></g><g class="school-fish"><g class="fish-swimmer"><path d="M128 26q23-21 48 0-25 21-48 0l-14-12v24Z" fill="#3c8dad" opacity=".5" /><circle cx="167" cy="24" r="2" fill="#164b69" /></g></g><g class="school-fish"><g class="fish-swimmer"><path d="M87 85q21-18 41 0-20 18-41 0L75 74v22Z" fill="#3c8dad" opacity=".5" /><circle cx="120" cy="83" r="1.5" fill="#164b69" /></g></g></g></g><g fill="none" stroke="#6fbbc7" stroke-width="1.5"><circle cx="92" cy="21" r="6" /><circle cx="199" cy="12" r="4" /><circle cx="153" cy="71" r="6" /></g></svg><button id="treasure" class="treasure-button hero-treasure" data-treasure-trigger type="button" aria-label="Explore the shimmering seashell" aria-describedby="treasure-clue" title="Something is shimmering inside…"><img src="images/ocean-shell.svg" alt="" width="68" height="68"><span class="shell-glint" aria-hidden="true">✧</span></button></div>
+      <span class="bubble bubble-one" aria-hidden="true"></span><span class="bubble bubble-two" aria-hidden="true"></span><span class="bubble bubble-three" aria-hidden="true"></span><span class="bubble bubble-four" aria-hidden="true"></span><span class="bubble bubble-five" aria-hidden="true"></span>
+      <svg class="hero-wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32Q150 0 320 35T650 28T1000 30V120H0Z" fill="#8ed8e8" fill-opacity=".65"/><path d="M0 63Q180 12 365 57T730 52T1000 60V120H0Z" fill="#55b1c8" fill-opacity=".42"/><path d="M0 75Q170 119 355 82T720 88T1000 79V200H0Z" fill="#f8f6ef"/></svg>
+      <img class="coral-decoration hero-coral" src="images/coral-garden.svg" alt="" width="250" height="210" aria-hidden="true">
+    </section>
+    <section class="menu-section section-space" id="menu" aria-labelledby="menu-title">
+      <div class="section-heading"><div><span class="eyebrow">FRESH FINDS & COMFORT CLASSICS</span><h2 id="menu-title">What are you craving?</h2></div><span class="section-aside"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" class="menu-fish fish-school" width="78" height="39" role="group" aria-label="Interactive ocean fish" focusable="false"><g class="fish-school-zone" data-fish-school="" tabindex="0" role="button" aria-label="Animate this school of fish" aria-pressed="false"><rect class="school-hit" x="0" y="0" width="220" height="110" rx="8" fill="transparent" /><g class="fish-school-motion"><g class="school-fish"><g class="fish-swimmer"><path d="M21 41q28-25 55 0-27 25-55 0L6 27v28Z" fill="#3c8dad" opacity=".5" /><circle cx="65" cy="39" r="2" fill="#164b69" /></g></g><g class="school-fish"><g class="fish-swimmer"><path d="M128 26q23-21 48 0-25 21-48 0l-14-12v24Z" fill="#3c8dad" opacity=".5" /><circle cx="167" cy="24" r="2" fill="#164b69" /></g></g><g class="school-fish"><g class="fish-swimmer"><path d="M87 85q21-18 41 0-20 18-41 0L75 74v22Z" fill="#3c8dad" opacity=".5" /><circle cx="120" cy="83" r="1.5" fill="#164b69" /></g></g></g></g><g fill="none" stroke="#6fbbc7" stroke-width="1.5"><circle cx="92" cy="21" r="6" /><circle cx="199" cy="12" r="4" /><circle cx="153" cy="71" r="6" /></g></svg></span></div>
+      
+      <!-- 保留原模板 Filter: + 按鈕、圖片文章卡片與下方分頁。 -->
+      <div class="filter-row" role="group" aria-label="Filter menu"><span>Filter:</span><div id="filters"><button class="filter-button selected" data-category="All" aria-pressed="true">All <span>…</span></button><button class="filter-button" data-category="Main Dishes" aria-pressed="false">Main Dishes</button><button class="filter-button" data-category="Light Meals" aria-pressed="false">Light Meals</button><button class="filter-button" data-category="Desserts" aria-pressed="false">Desserts</button><button class="filter-button" data-category="Drinks" aria-pressed="false">Drinks</button></div></div>
+      <div class="menu-sort"><label for="menu-sort">Sort by</label><select id="menu-sort"><option value="default">Default</option><option value="top_rated">Top Rated</option><option value="most_reviewed">Most Reviewed</option></select></div>
+      <div class="menu-meta"><p id="menu-status" role="status" aria-live="polite">Loading the menu…</p><button id="menu-retry" class="text-button" type="button" hidden>Retry loading menu</button><span>Tap a photo for a closer look</span></div>
+      <p id="cart-feedback" class="cart-feedback" role="status" aria-live="polite"></p>
+      <div class="w3-grid food-grid" id="food-grid"></div>
+      <p class="delivery-note"><span>Flat NT$40 delivery fee.</span> <strong>Free delivery on orders over NT$500.</strong> <span>Group orders welcome!</span></p>
+      <noscript><p>Please enable JavaScript to explore our dishes, filters, and Ocean Mystery Box.</p></noscript>
+      <nav class="w3-center pagination" id="pagination" aria-label="Menu pages"></nav>
+    </section>
+    <section class="favorites-section section-space" id="ocean-favorites" aria-labelledby="favorites-title"><span class="eyebrow">LITTLE WAVES, BIG FAVORITES</span><h2 id="favorites-title">Ocean Favorites</h2><p class="favorites-subtitle">Top-rated meals loved by our campus community.</p><div id="favorites-grid" class="favorites-grid"></div><p id="favorites-status" class="favorites-status" role="status" aria-live="polite"></p><button id="favorites-retry" class="text-button" type="button" hidden>Try again</button></section>
+    <section class="mystery-section section-space" id="ocean-mystery-box" aria-labelledby="mystery-title">
+      <div class="mystery-layout"><div class="mystery-copy"><span class="eyebrow">A LITTLE TASTE OF ADVENTURE</span><h2 id="mystery-title">Ocean Mystery Box</h2><p class="mystery-lead">Not sure what to eat? Let the ocean surprise you!</p><p>Beneath the waves, a little treasure awaits. Open the chest and discover something delicious.</p><ul class="mystery-rules"><li>Every available dish has an equal chance.</li><li>Open as often as you like.</li><li>A 5% chance of finding an extra 10% off coupon.</li></ul><p id="mystery-availability" class="mystery-availability">Fresh picks from our current menu.</p><div class="mystery-actions"><button id="mystery-open" class="button primary" type="button" disabled>Open Mystery Box</button><button id="mystery-refresh" class="text-button" type="button" hidden>Refresh availability</button></div></div>
+      <div class="mystery-scene" id="mystery-scene" aria-busy="false"><div class="mystery-rays" aria-hidden="true"></div><div class="mystery-glow" aria-hidden="true"></div><button class="mystery-chest" id="mystery-chest" type="button" aria-label="Open the Ocean Mystery Box" aria-controls="mystery-result" disabled>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" width="520" height="440" role="img" aria-labelledby="chest-art-title">
+        <title id="chest-art-title">An ocean treasure chest with a pearl lock, seashells and starfish</title>
+        <defs>
+          <linearGradient id="chest-wood" x1="0%" y1="0%" x2="0.15" y2="100%"><stop stop-color="#617e79"/><stop offset=".45" stop-color="#365f60"/><stop offset="1" stop-color="#234c55"/></linearGradient>
+          <linearGradient id="chest-side" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#3a6868"/><stop offset="1" stop-color="#173c49"/></linearGradient>
+          <linearGradient id="chest-brass" x1="0%" y1="0%" x2="80%" y2="100%"><stop stop-color="#fff2c5"/><stop offset=".28" stop-color="#d8bd7c"/><stop offset=".55" stop-color="#b28b4f"/><stop offset=".8" stop-color="#e6ce91"/><stop offset="1" stop-color="#b38b50"/></linearGradient>
+          <linearGradient id="chest-lining" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#163c4a"/><stop offset="1" stop-color="#4c8b87"/></linearGradient>
+          <radialGradient id="chest-pearl" cx="34%" cy="28.000000000000004%"><stop stop-color="#ffffff"/><stop offset=".35" stop-color="#fff9df"/><stop offset=".7" stop-color="#d0e5de"/><stop offset="1" stop-color="#80b6b5"/></radialGradient>
+          <radialGradient id="chest-light"><stop stop-color="#fff7cf" stop-opacity=".9"/><stop offset="1" stop-color="#c0eee2" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="267" cy="378" rx="176" ry="18" fill="#37696b" opacity=".09"/>
+        <ellipse cx="259" cy="377" rx="125" ry="9" fill="#37696b" opacity=".12"/>
+        <g fill="none" stroke-linecap="round"><path d="M89 360q-19-25-12-52m17 48q15-24 9-43m326 42q18-22 14-50" stroke="#8bb7ac" stroke-width="4"/><path d="m79 335-14-12m28 24 15-11m332 0 14-11" stroke="#8bb7ac" stroke-width="3"/></g>
+        <!-- The open lid has its own full face: no edge-on 3D rotation. -->
+        <g class="chest-open-lid">
+          <path d="M133 231 119 111Q241 44 372 102l31 112-28 26Z" fill="url(#chest-brass)" stroke="#967c50" stroke-width="2"/>
+          <path d="m146 220-13-101q111-57 227-9l27 99-14 17Z" fill="url(#chest-lining)" stroke="#e6d09a" stroke-width="2"/>
+          <path d="m158 208-11-81q99-45 201-8l22 80" fill="none" stroke="#81aba0" stroke-width="1" opacity=".6"/>
+          <path d="M139 122q108-47 213-8" fill="none" stroke="#f6e6b9" opacity=".45"/>
+          <g transform="translate(255 153)" fill="none" stroke="#d4c995" stroke-width="1.5" opacity=".85"><path d="M0 29C-9 17-29 7-26-5q5-16 14-3-4-24 12-24t12 24q12-14 16 2C30 8 9 18 0 29Z"/><path d="M0 24V-24M-3 22-16-7M3 22 17-7"/></g>
+          <path d="m133 231 242 9 28-26-249-8Z" fill="#91744b"/><path d="m137 228 238 8 21-19" fill="none" stroke="#f1d89d" stroke-width="4"/>
+        </g>
+        <!-- Recessed rim and treasure sit behind the front wall. -->
+        <path d="m124 246 42-30 235 13-38 32Z" fill="#203f49" stroke="#aa8d55" stroke-width="3"/>
+        <g class="chest-gems">
+          <ellipse cx="263" cy="233" rx="113" ry="57" fill="url(#chest-light)"/>
+          <g fill="url(#chest-brass)" stroke="#b6975c" stroke-width="1"><ellipse cx="187" cy="239" rx="24" ry="7"/><ellipse cx="213" cy="229" rx="21" ry="7"/><ellipse cx="324" cy="236" rx="25" ry="8"/><ellipse cx="292" cy="243" rx="22" ry="6"/></g>
+          <circle cx="222" cy="221" r="16" fill="url(#chest-pearl)"/><circle cx="307" cy="218" r="20" fill="url(#chest-pearl)"/>
+          <path d="m245 196 22-17 23 17-23 36Z" fill="#78cdd0" stroke="#438a94" stroke-width="1.5"/><path d="m245 196 22 7 23-7m-23 7v29m-12-36 12-17 13 17" fill="none" stroke="#dcfff4" stroke-width="1.5"/>
+          <path d="m173 222 13-13 15 13-14 22Z" fill="#edb4a0" stroke="#c38c78"/><path d="m173 222 14 4 14-4m-14 4v18" fill="none" stroke="#ffe6c7"/>
+          <g fill="#fff7d5"><path d="m237 175 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="m324 180 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+        </g>
+        <!-- Deep teal planks, beveled brass rails, and pearl escutcheon. -->
+        <path d="m361 257 40-28v111l-40 31Z" fill="url(#chest-side)" stroke="#244b53" stroke-width="2"/>
+        <path d="M124 246h239v125q-117 20-239-3Z" fill="url(#chest-wood)" stroke="#315856" stroke-width="2"/>
+        <g fill="none" stroke="#173e49" stroke-width="2" opacity=".65"><path d="M133 286h221M133 324h221m16-39 23-17m-23 56 23-17"/></g>
+        <g fill="none" stroke="#adc2aa" opacity=".2"><path d="M140 266q35-6 61 0m76 5q42 5 66-1m-202 32q39 6 62 0m76 5q31-5 64-1m-200 35q31-4 58 1m81 7q28-6 59-3"/></g>
+        <path d="M125 246h238v15H125Zm0 110q119 22 238 0v15q-119 23-238-2Z" fill="url(#chest-brass)" stroke="#b39760" stroke-width=".8"/>
+        <path d="m363 246 38-24v16l-38 25Zm0 110 38-27v13l-38 29Z" fill="url(#chest-brass)"/>
+        <path d="M160 258h18v108l-18-2Zm149 0h18v109l-18 2Z" fill="url(#chest-brass)"/>
+        <g fill="#8a7047" stroke="#f3dfac" stroke-width=".7"><circle cx="169" cy="273" r="3"/><circle cx="169" cy="349" r="3"/><circle cx="318" cy="273" r="3"/><circle cx="318" cy="349" r="3"/><circle cx="135" cy="253" r="2"/><circle cx="350" cy="253" r="2"/></g>
+        <path d="M223 258h41v36q-20 29-41 0Z" fill="url(#chest-brass)" stroke="#aa8c54" stroke-width="2"/>
+        <path d="M228 263h31v28q-15 21-31 0Z" fill="none" stroke="#f8e6b5" opacity=".6"/>
+        <circle cx="243.5" cy="279" r="12" fill="url(#chest-pearl)" stroke="#e9dba9"/>
+        <path class="chest-keyhole" d="M241 281a4 4 0 1 1 5 0l2 8h-9Z"/>
+        <g class="chest-lid">
+          <path d="m360 245 41-24v-43l-41 21Z" fill="url(#chest-side)" stroke="#315856" stroke-width="2"/>
+          <path d="M120 247v-47q119-87 243 0v47Z" fill="url(#chest-wood)" stroke="#315856" stroke-width="2"/>
+          <path d="M123 201q116-81 237 0" fill="none" stroke="url(#chest-brass)" stroke-width="10"/>
+          <path d="M129 208q110-75 225 0m-220 14q106-53 215 0" fill="none" stroke="#b1c6ac" opacity=".25"/>
+          <path d="M158 177q9-6 21-10v74h-21Zm151-10q12 4 21 10v64h-21Z" fill="url(#chest-brass)"/>
+          <path d="M120 235h243v14H120Z" fill="url(#chest-brass)" stroke="#b39760"/>
+          <path d="M124 237h235" stroke="#fff0c3" opacity=".7"/>
+          <g fill="#8a7047" stroke="#f3dfac" stroke-width=".7"><circle cx="168" cy="191" r="2.5"/><circle cx="168" cy="228" r="2.5"/><circle cx="319" cy="191" r="2.5"/><circle cx="319" cy="228" r="2.5"/></g>
+          <path d="M232 235h24v23h-24Z" fill="url(#chest-brass)" stroke="#a88d59"/><circle cx="244" cy="246" r="3" fill="#486866"/>
+        </g>
+        <g fill="none" stroke="#8fbab6" stroke-width="1.5" opacity=".7"><circle cx="99" cy="210" r="6"/><circle cx="113" cy="169" r="3"/><circle cx="421" cy="155" r="8"/><circle cx="405" cy="120" r="3"/></g>
+        <circle cx="100" cy="370" r="10" fill="url(#chest-pearl)"/><circle cx="115" cy="378" r="5" fill="url(#chest-pearl)"/>
+        <path d="M63 370q1-26 19-26t22 27Z" fill="#ecc9b5" stroke="#cb9c88" stroke-width="1.5"/><g fill="none" stroke="#ca9a86" stroke-width="1"><path d="m70 366 8-18m1 20 4-20m5 20-1-19m9 19-5-18"/></g>
+        <g transform="translate(402 365) rotate(12)"><path d="m0-24 7 16 18 2-14 12 4 18L0 14l-16 9 4-18-13-12 18-2Z" fill="#e9aa92" stroke="#c98d78" stroke-width="1.5"/><path d="M0-16 0 6m-16-10 16 10 16-10M0 6l-10 12M0 6l9 12" fill="none" stroke="#f7d5bb" stroke-width="1.2"/><circle cy="5" r="2" fill="#c98d78"/></g>
+      </svg>
+      </button><span class="mystery-scene-caption" aria-hidden="true">A LITTLE WONDER, JUST FOR YOU</span><div class="mystery-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+      <p id="mystery-status" class="mystery-status" role="status" aria-live="polite"></p>
+      <article id="mystery-result" class="mystery-result" aria-labelledby="mystery-food-name" hidden><div class="mystery-result-layout"><img id="mystery-photo" class="mystery-result-photo" alt="" width="600" height="450"><div class="mystery-result-copy"><span id="mystery-food-category" class="eyebrow"></span><h3 id="mystery-food-name" tabindex="-1"></h3><span id="mystery-food-price" class="mystery-result-price"></span><p id="mystery-food-description"></p><div class="mystery-result-actions"><button id="mystery-add" class="button primary" type="button">Add to Cart +</button><button id="mystery-again" class="button secondary" type="button">Try Again</button></div><p id="mystery-cart-status" class="mystery-cart-status" role="status" aria-live="polite"></p></div></div><section id="mystery-reward" class="mystery-reward" aria-labelledby="mystery-reward-title" hidden><h4 id="mystery-reward-title">You Found a Hidden Treasure!</h4><p id="mystery-reward-description"></p><div class="mystery-coupon"><code id="mystery-code"></code><button id="mystery-copy" class="button primary" type="button">Copy Code</button></div><p id="mystery-copy-status" class="mystery-copy-status" role="status" aria-live="polite"></p></section></article>
+    </section>
+    <section class="about-section section-space" id="about" aria-labelledby="about-title"><button type="button" id="story-art" class="about-art" aria-label="Play the ocean illustration. Hover or tap to animate waves and fish." aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" class="story-ocean" viewBox="0 0 380 384" width="380" height="384" aria-hidden="true" focusable="false"><defs><linearGradient id="story-sky" x2="0" y2="1"><stop stop-color="#dcf4ef"/><stop offset="1" stop-color="#9ad9df"/></linearGradient></defs><path fill="url(#story-sky)" d="M0 0h380v384H0z"/><circle cx="242" cy="106" r="52" fill="#ffb098"/><g fill="none" stroke="#5398a5" stroke-width="2" stroke-linecap="round"><path d="m66 90 9-6 9 6m0 0 9-6 9 6m40-30 7-5 7 5m0 0 7-5 7 5"/></g><path class="story-wave story-wave-back" d="M-30 178Q-15 170 0 161q88-48 180-2t200 1Q395 154 410 148V414H-30Z" fill="#74c3ce"/><path class="story-wave story-wave-middle" d="M-30 225Q-15 216 0 208q98-55 189-10t191 0Q395 192 410 185V414H-30Z" fill="#3c8dad"/><path class="story-wave story-wave-front" d="M-30 280Q-15 271 0 264q95-49 192-11t188-2Q395 244 410 238V414H-30Z" fill="#164b69"/><g class="story-water-glints" fill="none" stroke="#c1eeee" stroke-width="2" opacity=".7"><path d="M22 187q55-23 103-9m102 52q61 16 102-5M42 284q42-18 87-9"/><circle cx="57" cy="224" r="5"/><circle cx="69" cy="205" r="3"/><circle cx="326" cy="272" r="4"/></g><g fill="#bce8df"><g class="story-fish story-fish-one"><path d="M189 225q17-15 34 0-17 15-34 0l-9-9v18Z"/></g><g class="story-fish story-fish-two"><path d="M232 246q13-11 27 0-14 11-27 0l-7-7v14Z"/></g></g><g fill="none" stroke="#8fcab9" stroke-width="6" stroke-linecap="round"><path d="M318 360q-19-30-8-62t-1-32m23 94q21-36 8-65"/></g><g fill="none" stroke="#f6a18a" stroke-width="6" stroke-linecap="round"><path d="M55 360v-39l-17-18m17 32 22-21m-22 7v-31m-17 16v-17m39 26v-16"/></g><path d="m265 324 5-12 5 12 13 2-11 8 2 13-10-7-12 5 4-12-9-8Z" fill="#ffb098"/></svg>
+<span class="art-caption">A FRESH TAKE ON<br>THE EVERYDAY.</span></button><div class="about-copy"><span class="eyebrow">OUR STORY</span><h2 id="about-title">For full schedules.<br>And fuller hearts.</h2><p>Meet Tide &amp; Table, an online food delivery restaurant designed for college students. We believe a meal between classes should feel like a breath of fresh sea air: easy, comforting, and a little uplifting.</p><p>From Taiwanese favorites to Japanese noodles and sweet treats, our menu brings a little variety to your everyday routine. No dining room, no waiting in line. Just delicious food delivered straight to your campus.</p><a class="text-button" href="#menu">Meet your next comfort meal <span aria-hidden="true">↗</span></a></div></section>
+    <section class="contact-section section-space" id="contact" aria-labelledby="contact-title"><div><span class="eyebrow">DROP US A LINE</span><h2 id="contact-title">We're all ears.</h2><p>Have an idea, a craving, or a little feedback?<br>We'd love to hear it.</p><span class="demo-label">CONTACT FORM</span></div><form id="contact-form"><div class="form-row"><label for="name">Your name<input class="w3-input" id="name" name="name" autocomplete="name" maxlength="80" placeholder="Alex" required></label><label for="email">Email address<input class="w3-input" id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="alex@example.com" required></label></div><label for="message">What's on your mind?<textarea class="w3-input" id="message" name="message" rows="3" maxlength="1200" placeholder="A little food for thought…" required></textarea></label><button type="submit" class="button primary">Preview your message <span aria-hidden="true">↗</span></button><p id="form-status" role="status" aria-live="polite"></p></form></section>
+    <footer><img class="coral-decoration footer-coral-left" src="images/coral-garden.svg" alt="" width="250" height="210" aria-hidden="true"><img class="coral-decoration footer-coral-right" src="images/coral-garden.svg" alt="" width="250" height="210" aria-hidden="true"><svg class="footer-wave" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27Q170 70 350 30T700 28T1000 26V70H0Z" fill="#3c8dad" fill-opacity=".4"/><path d="M0 43Q170 10 350 45T700 43T1000 40V70H0Z" fill="#164b69"/></svg><div class="footer-top"><a href="#home" class="footer-brand">Tide &amp; Table<span>CAMPUS FOOD DELIVERY</span></a><p><span>Take a break.</span> <span>Catch a good tide.</span></p><div class="treasure-area"><span>Missed a little ocean treasure?<br>Try this seashell.</span><button id="footer-treasure" class="treasure-button footer-treasure" data-treasure-trigger type="button" aria-label="Explore the ocean treasure seashell" title="A little ocean mystery"><img src="images/ocean-shell.svg" alt="" width="48" height="48"></button></div></div><div class="footer-bottom"><span>© 2026 Tide &amp; Table</span><span>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank" rel="noopener noreferrer">w3.css</a></span></div></footer>
+  </main>
+  <dialog id="ocean-reviews-dialog" class="ocean-reviews-dialog" aria-labelledby="review-food-name"><button class="dialog-close" type="button" aria-label="Close Ocean Reviews">×</button><div class="review-dialog-header"><img id="review-food-photo" alt="" width="100" height="100"><div><span class="eyebrow">OCEAN REVIEWS</span><h2 id="review-food-name">Ocean Reviews</h2><div id="review-food-summary" class="review-food-summary"></div></div></div><div id="rating-distribution" class="rating-distribution" aria-label="Rating distribution"></div><label class="review-sort">Sort reviews<select id="review-sort"><option value="recent">Most Recent</option><option value="highest">Highest Rating</option><option value="lowest">Lowest Rating</option></select></label><p id="reviews-status" class="reviews-status" role="status" aria-live="polite"></p><button id="reviews-retry" class="text-button" type="button" hidden>Try again</button><div id="review-list"></div><nav id="review-pagination" class="review-pagination" aria-label="Review pages"></nav><p class="review-eligibility-note">Only guests with a completed order can write a review using their private order link.</p></dialog>
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title"><button class="dialog-close" aria-label="Close enlarged photo">×</button><img id="enlarged-photo" src="images/crispy-chicken-rice.jpg" alt=""><div class="photo-caption"><span class="eyebrow" id="photo-category"></span><h2 id="photo-title"></h2><span class="dialog-price" id="photo-price"></span><p id="photo-description"></p></div></dialog>
+  <dialog id="reward-dialog" class="reward-dialog" aria-labelledby="reward-title"><button class="dialog-close" aria-label="Close reward">×</button><div class="treasure-celebration" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="reward-icon" aria-hidden="true"><span class="luck-reward-icon">✧</span><img class="shell-reward-icon" src="images/ocean-shell.svg" alt="" width="86" height="86"></span><span class="eyebrow" id="reward-eyebrow">OCEAN LUCK</span><h2 id="reward-title"></h2><p id="reward-message"></p><div id="coupon-area"><div class="coupon"><code id="reward-code"></code><button id="copy-code" class="button primary">Copy code</button></div><p id="copy-status" role="status" aria-live="polite"></p></div></dialog>
+  <dialog id="message-dialog" class="message-dialog" aria-labelledby="message-title"><button class="dialog-close" aria-label="Close message preview">×</button><h2 id="message-title">Your message preview</h2><p id="message-preview"></p></dialog>
+  <a class="floating-cart" href="admin/center.php?tab=cart">Cart (<span data-cart-count>0</span>) ↗</a>
+</body>
+</html>
