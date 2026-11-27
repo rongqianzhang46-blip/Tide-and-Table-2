@@ -23,7 +23,7 @@ test('Page buttons navigate whole documents with filter/search/sort intact; cart
   await doc.getElementById('food-grid').children[0].querySelector('.cart-add').fire('click');app.window.TideCart.add(7);app.window.TideCart.coupon('OCEAN10');
   for(const [label,page] of [['Previous menu page','1'],['Next menu page','3'],['Menu page 2','2']]){
     await doc.getElementById('pagination').querySelector('[aria-label="'+label+'"]').fire('click');
-    const url=new URL(app.navigations.at(-1),'http://localhost:8890');assert.equal(url.searchParams.get('page'),page);assert.equal(url.searchParams.get('category'),'Main Dishes');assert.equal(url.searchParams.get('q'),'Rice');assert.equal(url.searchParams.get('sort'),'top_rated');assert.equal(url.hash,'');
+    const url=new URL(app.navigations.at(-1),'http://localhost:8890');assert.equal(url.searchParams.get('page'),page);assert.equal(url.searchParams.get('category'),'Main Dishes');assert.equal(url.searchParams.get('q'),'Rice');assert.equal(url.searchParams.get('sort'),'top_rated');assert.equal(url.hash,'#menu');
   }
   assert.equal(app.calls.length,1,'Pagination does not perform an in-place API switch');
   const next=await screen(new URL(app.navigations[1],'http://localhost').search,app.storage);
@@ -38,15 +38,18 @@ test('First/last boundaries disable arrows and the PHP-normalized page is marked
   const first=await screen('?page=1');const buttons=first.document.getElementById('pagination').querySelectorAll('button');assert.equal(buttons[0].disabled,true);await buttons[0].fire('click');assert.equal(first.navigations.length,0);
   const last=await screen('?page=999');const end=last.document.getElementById('pagination').querySelectorAll('button');assert.equal(end.at(-1).disabled,true);assert.equal(last.document.getElementById('food-grid').children.length,2);assert.equal(last.document.querySelector('[aria-current="page"]').textContent,'3');assert.equal(new URLSearchParams(last.window.location.search).get('page'),'3');
 });
-test('Pagination and menu-anchor startup return to the page top, while plain home visits remain untouched',()=>{
+test('Pagination navigations land at menu; refreshing from menu returns to top',()=>{
   const source=html.match(/<script>([\s\S]*?)<\/script>/)[1];
-  for(const [search,hash] of [['?page=2&q=Rice',''],['','#menu']]){
-    const calls=[],events={};const window={location:{search,pathname:'/index.html',hash},history:{replaceState(...args){calls.push(args[2]);}},scrollTo:options=>calls.push(options),addEventListener:(name,fn)=>events[name]=fn};
-    vm.runInNewContext(source,{window,URLSearchParams});assert.equal(window.history.scrollRestoration,'manual');
-    if(hash)assert.equal(calls[0],'/index.html');
-    events.load();const loadCall=calls.at(-1);assert.equal(loadCall.behavior,'instant');assert.equal(loadCall.top,0);
-    events.pageshow();const showCall=calls.at(-1);assert.equal(showCall.behavior,'instant');assert.equal(showCall.top,0);
+  for(const mobile of [false,true]){
+    for(const [navigationType,expectedTop] of [['navigate',mobile?512:600],['reload',0]]){
+      const calls=[],events={};const window={scrollY:100,location:{search:'?page=2&q=Rice',pathname:'/index.html',hash:'#menu'},history:{replaceState(...args){calls.push(args[2]);}},scrollTo:options=>calls.push(options),addEventListener:(name,fn)=>events[name]=fn,getComputedStyle:()=>({display:mobile?'flex':'none'}),performance:{getEntriesByType:()=>[{type:navigationType}]}};
+      const document={getElementById:()=>({getBoundingClientRect:()=>({top:500})}),querySelector:()=>({getBoundingClientRect:()=>({height:72})})};
+      vm.runInNewContext(source,{window,document,URLSearchParams});assert.equal(window.history.scrollRestoration,'manual');
+      if(navigationType==='reload')assert.equal(calls[0],'/index.html?page=2&q=Rice');
+      events.load();const loadCall=calls.at(-1);assert.equal(loadCall.behavior,'instant');assert.equal(loadCall.top,expectedTop);
+      events.pageshow();const showCall=calls.at(-1);assert.equal(showCall.behavior,'instant');assert.equal(showCall.top,expectedTop);
+    }
   }
   const window={location:{search:'',hash:''},addEventListener:()=>assert.fail('Initial home must not force scrolling')};
-  vm.runInNewContext(source,{window,URLSearchParams});
+  vm.runInNewContext(source,{window,URLSearchParams,performance:{}});
 });

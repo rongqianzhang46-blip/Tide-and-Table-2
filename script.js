@@ -53,7 +53,7 @@ function renderMenu() {
     if(page < 1 || page > pages) b.disabled = true;
     if(typeof label === 'number' && page === currentPage) b.setAttribute('aria-current','page');
     b.addEventListener('click', () => {
-      if(!b.disabled)window.location.assign(menuPageURL(page));
+      if(!b.disabled)window.location.assign(`${menuPageURL(page)}#menu`);
     });
     pagination.append(b);
   }

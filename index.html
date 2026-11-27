@@ -4,13 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    // Keep paginated and menu-anchored home visits at the top after navigation or refresh.
-    if(new URLSearchParams(window.location.search).has('page') || window.location.hash==='#menu'){
+    const hasPage=new URLSearchParams(window.location.search).has('page');
+    const hasMenuAnchor=window.location.hash==='#menu';
+    const navigationType=window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+    const navigateToMenu=hasMenuAnchor&&navigationType!=='reload';
+    if(hasPage||hasMenuAnchor){
       window.history.scrollRestoration='manual';
-      if(window.location.hash)window.history.replaceState(null,'',window.location.pathname+window.location.search);
-      const restoreHome=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
-      window.addEventListener('load',restoreHome);
-      window.addEventListener('pageshow',restoreHome);
+      if(hasMenuAnchor&&!navigateToMenu)window.history.replaceState(null,'',window.location.pathname+window.location.search);
+      const restorePosition=()=>{
+        if(!navigateToMenu){window.scrollTo({top:0,left:0,behavior:'instant'});return;}
+        const menu=document.getElementById('menu');
+        if(!menu)return;
+        const header=document.querySelector('.mobile-header');
+        const offset=header&&window.getComputedStyle(header).display!=='none'?header.getBoundingClientRect().height+16:0;
+        window.scrollTo({top:Math.max(0,menu.getBoundingClientRect().top+window.scrollY-offset),left:0,behavior:'instant'});
+      };
+      window.addEventListener('load',restorePosition);
+      window.addEventListener('pageshow',restorePosition);
     }
   </script>
   <meta name="theme-color" content="#164b69">
@@ -25,7 +35,7 @@
   <script src="cart.js?v=03606d5125d6" defer></script>
   <script src="reviews.js?v=88239c360025" defer></script>
   <script src="mystery-box.js?v=bb5ddf6bb521" defer></script>
-  <script src="script.js?v=088f0bd62d4c" defer></script>
+  <script src="script.js?v=2863cfbfac1e" defer></script>
 </head>
 <body class="w3-content">
   <a class="skip-link" href="#menu">Skip to menu</a>
