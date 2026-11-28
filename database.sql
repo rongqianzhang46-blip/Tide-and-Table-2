@@ -181,7 +181,7 @@ SELECT '19', 'Japanese Fried Chicken (Karaage)', 'Crispy Japanese fried chicken 
 WHERE NOT EXISTS (SELECT 1 FROM foods WHERE id = 19);
 
 INSERT INTO foods (id, name, description, category, price, image_path, note, deleted_at)
-SELECT '20', 'Egg Drop Soup', 'Silky egg ribbons in savory broth with green onions and shredded seaweed, offering a light, warming addition to your meal.', 'Light Meals', '45.00', 'images/uploads/042b2647fa6560a45ce6e718c259143c.jpg', 'A warm break from your busy schedule.', NULL
+SELECT '20', 'Egg Donburi', 'Soft, fluffy eggs simmered in a savory Japanese-style sauce, served over warm steamed rice for a simple yet satisfying meal.', 'Light Meals', '70.00', 'images/uploads/042b2647fa6560a45ce6e718c259143c.jpg', 'A comforting bowl to brighten your busy day.', NULL
 WHERE NOT EXISTS (SELECT 1 FROM foods WHERE id = 20);
 
 INSERT INTO foods (id, name, description, category, price, image_path, note, deleted_at)
@@ -217,7 +217,7 @@ UPDATE foods SET description='Crisp pizza crust layered with tomato sauce, melte
 UPDATE foods SET description='Earthy matcha blended with creamy milk and light milk foam, balancing gentle bitterness and smooth sweetness in every chilled sip.', note='Find a calm moment between classes.' WHERE id=17 AND name='Iced Matcha Latte';
 UPDATE foods SET description='Aromatic black tea blended with creamy milk and silky foam, with rich tea flavor and gentle sweetness served over ice.', note='A creamy boost for busy campus days.' WHERE id=18 AND name='Iced Black Tea Latte';
 UPDATE foods SET description='Crispy Japanese fried chicken with a juicy center, served with shredded cabbage and creamy mayonnaise for a savory snack.', note='Crunch through your next study break.' WHERE id=19 AND name='Japanese Fried Chicken (Karaage)';
-UPDATE foods SET description='Silky egg ribbons in savory broth with green onions and shredded seaweed, offering a light, warming addition to your meal.', note='A warm break from your busy schedule.' WHERE id=20 AND name='Egg Drop Soup';
+UPDATE foods SET name='Egg Donburi', description='Soft, fluffy eggs simmered in a savory Japanese-style sauce, served over warm steamed rice for a simple yet satisfying meal.', note='A comforting bowl to brighten your busy day.' WHERE id=20 AND name IN ('Egg Drop Soup', 'Egg Donburi');
 UPDATE foods SET description='Juicy shrimp and silky scrambled eggs over fluffy rice, combining savory flavor and tender textures in a Hong Kong classic.', note='Fuel up before your next class.' WHERE id=21 AND name='Hong Kong-Style Shrimp and Scrambled Egg Rice';
 UPDATE foods SET description='Soft rice noodles in aromatic broth with tender meat and fresh vegetables, bringing comforting warmth and rich Vietnamese flavors.', note='Warm up after a long campus day.' WHERE id=22 AND name='Vietnamese Rice Noodle Soup (Pho)';
 UPDATE foods SET description='Japanese rice shaped with a lightly torched topping and crispy seaweed, combining fluffy grains, savory flavor, and a smoky finish.', note='A quick bite before your next class.' WHERE id=23 AND name='Japanese Rice Ball (Onigiri)';

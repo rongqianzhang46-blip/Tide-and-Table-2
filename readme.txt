@@ -357,8 +357,8 @@ Tide & Table — Phase II
    更新前完整 foods 資料備份：/private/tmp/tide-menu-copy-before.json。
    修改前程式備份：/private/tmp/tide-cards-before/。
 
-   database.sql 的二十道種子文案及更新區段已同步；重新匯入亦會更新既有餐點的兩個文案欄位。
-   menu_copy_update.sql 提供只更新文案的獨立版本，按 ID 加名稱比對，保留其他欄位及其他餐點。
+   database.sql 的二十道餐點文案及更新區段已同步；重新匯入亦會更新既有餐點文案，並將第 20 道更名為 Egg Donburi。
+   menu_copy_update.sql 提供更新文案的獨立版本，按 ID 加名稱比對；第 20 道餐點改名為 Egg Donburi，其餘欄位及其他餐點保留。
    其他組員已有資料庫時：phpMyAdmin 選 tide_and_table → Import → 選 menu_copy_update.sql → Go。
    初次建立可匯入更新後 database.sql；餐點圖片仍須與專案 images 資料夾一起交付。
 
