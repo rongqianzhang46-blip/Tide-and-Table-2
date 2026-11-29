@@ -59,7 +59,8 @@
 .nav-caption{font-size:10px;letter-spacing:.8px;white-space:nowrap}
 @media(max-width:1199px){.sidebar-top{display:flex;align-items:center;justify-content:center}.sidebar-top .brand{justify-content:center}.close-nav{left:auto;right:-20px;top:50%;transform:translateY(-50%)}}
 
-/* Tablet layouts reserve the full viewport for content; desktop navigation starts at 1200px. */
+/* Keep the fixed tablet sidebar visible; only smaller screens use the drawer. */
+@media(min-width:993px) and (max-width:1199px){:root{--sidebar:218px}body .w3-sidebar{transform:translateX(0)}body .w3-main{margin-left:var(--sidebar)}.mobile-header,.close-nav{display:none}.sidebar-top{display:block}.sidebar-top .brand{justify-content:flex-start}html{scroll-padding-top:25px}}
 .hero-copy,.hero-visual,.about-copy,.contact-section>div,.contact-section>form,.form-row>label{min-width:0}
 form .w3-input{min-width:0;max-width:100%}
 @media(max-width:900px){.about-section,.contact-section{grid-template-columns:minmax(0,1fr);gap:28px}.about-art{width:100%;max-width:400px;margin-inline:auto}.contact-section>form{width:100%}}

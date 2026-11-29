@@ -78,7 +78,7 @@ $('filters').addEventListener('click',event=>{
 // 原模板選單改為 class 控制，切換回桌面時不會被 inline display 隱藏。
 const sidebar = $('mySidebar');
 const overlay = $('myOverlay');
-const mobileQuery = window.matchMedia('(max-width: 1199px)');
+const mobileQuery = window.matchMedia('(max-width: 992px)');
 let previousMenuFocus;
 function syncSidebar() {
   sidebar.inert = mobileQuery.matches && !sidebar.classList.contains('open');
