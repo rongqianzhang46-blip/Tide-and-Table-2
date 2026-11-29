@@ -4,3 +4,6 @@ node_modules
 output
 reference
 tests
+
+# Machine-specific MAMP database credentials
+config/database.local.php

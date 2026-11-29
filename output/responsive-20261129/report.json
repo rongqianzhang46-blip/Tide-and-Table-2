@@ -1,0 +1,988 @@
+[
+  {
+    "client" : 305,
+    "columns" : {
+      ".about-section" : "265px",
+      ".contact-section" : "265px",
+      ".food-grid" : "265px",
+      ".hero" : "265px",
+      ".mystery-layout" : "265px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 305,
+    "path" : "\/index.html",
+    "targetY" : 0,
+    "viewport" : 320
+  },
+  {
+    "client" : 320,
+    "columns" : {
+      ".checkout-layout" : "284px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 320,
+    "path" : "\/cart.html",
+    "targetY" : 0,
+    "viewport" : 320
+  },
+  {
+    "client" : 320,
+    "columns" : {
+
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 320,
+    "path" : "\/admin\/center.php",
+    "targetY" : 0,
+    "viewport" : 320
+  },
+  {
+    "client" : 305,
+    "columns" : {
+      ".admin-food-grid" : "265px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 305,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 320
+  },
+  {
+    "client" : 305,
+    "columns" : {
+      ".food-form" : "219px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 305,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 320
+  },
+  {
+    "client" : 360,
+    "columns" : {
+      ".about-section" : "320px",
+      ".contact-section" : "320px",
+      ".food-grid" : "320px",
+      ".hero" : "320px",
+      ".mystery-layout" : "320px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 360,
+    "path" : "\/index.html",
+    "targetY" : 0,
+    "viewport" : 375
+  },
+  {
+    "client" : 375,
+    "columns" : {
+      ".checkout-layout" : "339px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 375,
+    "path" : "\/cart.html",
+    "targetY" : 0,
+    "viewport" : 375
+  },
+  {
+    "client" : 375,
+    "columns" : {
+
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 375,
+    "path" : "\/admin\/center.php",
+    "targetY" : 0,
+    "viewport" : 375
+  },
+  {
+    "client" : 360,
+    "columns" : {
+      ".admin-food-grid" : "320px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 360,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 375
+  },
+  {
+    "client" : 360,
+    "columns" : {
+      ".food-form" : "274px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 360,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 375
+  },
+  {
+    "client" : 585,
+    "columns" : {
+      ".about-section" : "545px",
+      ".contact-section" : "545px",
+      ".food-grid" : "545px",
+      ".hero" : "545px",
+      ".mystery-layout" : "545px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 585,
+    "path" : "\/index.html",
+    "targetY" : 0,
+    "viewport" : 600
+  },
+  {
+    "client" : 600,
+    "columns" : {
+      ".checkout-layout" : "564px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 600,
+    "path" : "\/cart.html",
+    "targetY" : 0,
+    "viewport" : 600
+  },
+  {
+    "client" : 600,
+    "columns" : {
+
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 600,
+    "path" : "\/admin\/center.php",
+    "targetY" : 0,
+    "viewport" : 600
+  },
+  {
+    "client" : 585,
+    "columns" : {
+      ".admin-food-grid" : "545px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 585,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 600
+  },
+  {
+    "client" : 585,
+    "columns" : {
+      ".food-form" : "499px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 585,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 600
+  },
+  {
+    "client" : 586,
+    "columns" : {
+      ".about-section" : "546px",
+      ".contact-section" : "546px",
+      ".food-grid" : "546px",
+      ".hero" : "546px",
+      ".mystery-layout" : "546px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 586,
+    "path" : "\/index.html",
+    "targetY" : 0,
+    "viewport" : 601
+  },
+  {
+    "client" : 601,
+    "columns" : {
+      ".checkout-layout" : "553px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 601,
+    "path" : "\/cart.html",
+    "targetY" : 0,
+    "viewport" : 601
+  },
+  {
+    "client" : 601,
+    "columns" : {
+
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 601,
+    "path" : "\/admin\/center.php",
+    "targetY" : 0,
+    "viewport" : 601
+  },
+  {
+    "client" : 586,
+    "columns" : {
+      ".admin-food-grid" : "263px 263px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 586,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 601
+  },
+  {
+    "client" : 586,
+    "columns" : {
+      ".food-form" : "500px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 586,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 601
+  },
+  {
+    "client" : 753,
+    "columns" : {
+      ".about-section" : "706.9375px",
+      ".contact-section" : "706.9375px",
+      ".food-grid" : "343.46875px 343.46875px",
+      ".hero" : "380.140625px 316.78125px",
+      ".mystery-layout" : "330.921875px 364.015625px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 753,
+    "path" : "\/index.html",
+    "targetY" : 0,
+    "viewport" : 768
+  },
+  {
+    "client" : 768,
+    "columns" : {
+      ".checkout-layout" : "672px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 768,
+    "path" : "\/cart.html",
+    "targetY" : 0,
+    "viewport" : 768
+  },
+  {
+    "client" : 768,
+    "columns" : {
+
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 768,
+    "path" : "\/admin\/center.php",
+    "targetY" : 0,
+    "viewport" : 768
+  },
+  {
+    "client" : 753,
+    "columns" : {
+      ".admin-food-grid" : "343.46875px 343.46875px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 753,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 768
+  },
+  {
+    "client" : 753,
+    "columns" : {
+      ".food-form" : "648.9375px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 753,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 768
+  },
+  {
+    "client" : 805,
+    "columns" : {
+      ".about-section" : "755.8125px",
+      ".contact-section" : "755.8125px",
+      ".food-grid" : "367.90625px 367.90625px",
+      ".hero" : "406.796875px 339.015625px",
+      ".mystery-layout" : "354.1875px 389.625px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 805,
+    "path" : "\/index.html",
+    "targetY" : 0,
+    "viewport" : 820
+  },
+  {
+    "client" : 820,
+    "columns" : {
+      ".checkout-layout" : "672px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 820,
+    "path" : "\/cart.html",
+    "targetY" : 0,
+    "viewport" : 820
+  },
+  {
+    "client" : 820,
+    "columns" : {
+
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 820,
+    "path" : "\/admin\/center.php",
+    "targetY" : 0,
+    "viewport" : 820
+  },
+  {
+    "client" : 805,
+    "columns" : {
+      ".admin-food-grid" : "367.90625px 367.90625px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 805,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 820
+  },
+  {
+    "client" : 805,
+    "columns" : {
+      ".food-form" : "697.8125px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 805,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 820
+  },
+  {
+    "client" : 1009,
+    "columns" : {
+      ".about-section" : "402.828125px 514.734375px",
+      ".contact-section" : "381.28125px 538.28125px",
+      ".food-grid" : "463.78125px 463.78125px",
+      ".hero" : "511.390625px 426.15625px",
+      ".mystery-layout" : "445.5px 490.0625px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 1009,
+    "path" : "\/index.html",
+    "targetY" : 0,
+    "viewport" : 1024
+  },
+  {
+    "client" : 1024,
+    "columns" : {
+      ".checkout-layout" : "532.359375px 443.640625px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 1024,
+    "path" : "\/cart.html",
+    "targetY" : 0,
+    "viewport" : 1024
+  },
+  {
+    "client" : 1024,
+    "columns" : {
+
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 1024,
+    "path" : "\/admin\/center.php",
+    "targetY" : 0,
+    "viewport" : 1024
+  },
+  {
+    "client" : 1009,
+    "columns" : {
+      ".admin-food-grid" : "463.78125px 463.78125px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 1009,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 1024
+  },
+  {
+    "client" : 1009,
+    "columns" : {
+      ".food-form" : "497.234375px 368.328125px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : true,
+      "closedAgain" : true,
+      "narrow" : true,
+      "opened" : true
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 1009,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 1024
+  },
+  {
+    "client" : 1351,
+    "columns" : {
+      ".about-section" : "433.3125px 553.6875px",
+      ".contact-section" : "406.328125px 573.671875px",
+      ".food-grid" : "331.65625px 331.671875px 331.671875px",
+      ".hero" : "564.53125px 470.453125px",
+      ".mystery-layout" : "481.421875px 529.578125px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : false,
+      "narrow" : false
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 1351,
+    "path" : "\/index.html",
+    "targetY" : 0,
+    "viewport" : 1366
+  },
+  {
+    "client" : 1366,
+    "columns" : {
+      ".checkout-layout" : "628.359375px 523.640625px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 1366,
+    "path" : "\/cart.html",
+    "targetY" : 0,
+    "viewport" : 1366
+  },
+  {
+    "client" : 1366,
+    "columns" : {
+
+    },
+    "errors" : [
+
+    ],
+    "fixture" : false,
+    "inner" : [
+
+    ],
+    "nav" : null,
+    "outer" : [
+
+    ],
+    "pageWidth" : 1366,
+    "path" : "\/admin\/center.php",
+    "targetY" : 0,
+    "viewport" : 1366
+  },
+  {
+    "client" : 1351,
+    "columns" : {
+      ".admin-food-grid" : "331.65625px 331.671875px 331.671875px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : false,
+      "narrow" : false
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 1351,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 1366
+  },
+  {
+    "client" : 1351,
+    "columns" : {
+      ".food-form" : "542.859375px 402.125px"
+    },
+    "errors" : [
+
+    ],
+    "fixture" : true,
+    "inner" : [
+
+    ],
+    "nav" : {
+      "closed" : false,
+      "narrow" : false
+    },
+    "outer" : [
+
+    ],
+    "pageWidth" : 1351,
+    "path" : "\/admin\/",
+    "targetY" : 0,
+    "viewport" : 1366
+  }
+]

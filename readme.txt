@@ -616,3 +616,28 @@ Tide & Table — Phase II
    詳細量測：output/card-consistency/report.json。
    隔離視窗截圖的部分卡片未完成繪製，因此本次不將該截圖列為完整外觀驗收附件。
    備份：/private/tmp/tide-card-consistency-before/。
+
+32. 手機與平板響應式排版修正（2026/11/29）
+   手機／平板導覽斷點統一為 1199px 以下，1200px 起保留桌面側欄。
+   CSS 與前後台 JavaScript 使用相同斷點，避免平板已收合但權限焦點狀態仍按桌面處理。
+   平板餐點與 Ocean Favorites 改為雙欄，手機仍單欄，桌面仍三欄。
+   移除不再需要的 993–1199px 三欄壓縮處理，保留目前可讀字級與灰色粗體標語。
+   手機分類改為兩欄按鈕、Filter 標籤放上方，排序欄完整使用一行。
+   手機餐點價格與加購按鈕使用可收縮的兩欄；後台 Edit / Delete 可換行。
+   900px 以下故事／聯絡區及後台編輯表單上下排列，700px 以下首頁圖文上下排列。
+   表單與圖文 grid 採 minmax(0,...)，補齊子項 min-width，避免內容撐開欄位。
+   後台小螢幕導覽補齊安全區及短寬度品牌配置；保留使用者目前的選單在左側設計。
+   寶箱裝飾外框取消負側距，消除 3–4px 的區域溢出。
+
+   修改：style.css、reviews.css、mystery-box.css、admin/admin.css、admin/center.css、
+   script.js、admin/admin.js、index.html、cart.html、review.html（資源版本）、readme.txt。
+   紀錄：output/responsive-20261129/report.json、README.txt。
+   備份：/private/tmp/tide-responsive-20261129-before/。
+
+   驗證：16/16 項前台互動測試通過（購物車、分頁、評論、寶箱）。
+   隔離 WebKit 實際量測 320/375/600/601/768/820/1024/1366px，共 40 個頁面案例；
+   無頁面或可見控制項水平溢出，前後台收合導覽可開關，無 JS 錯誤。
+   本機 api/foods.php 目前回傳 503，後台登入亦無法連線資料庫。
+   因此卡片使用 SQL 既有資料的隔離測試，後台用原 PHP 模板的離線排版預覽；
+   沒有繞過正式權限、改帳密、變更資料庫設定、連接埠或寫入正式餐點／訂單。
+   實際資料載入、結帳寫入與登入後管理操作，需資料庫連線恢復後再驗證。

@@ -27,7 +27,7 @@ if(privateLink && privateCopy){
   const header=document.getElementById('admin-navigation');
   const overlay=document.getElementById('admin-nav-overlay');
   if(!trigger||!panel||!header||!overlay)return;
-  const mobile=window.matchMedia('(max-width: 992px)');
+  const mobile=window.matchMedia('(max-width: 1199px)');
   document.documentElement.classList.add('admin-nav-ready');trigger.hidden=false;
   function setOpen(open,focus=false){
     open=!!open&&mobile.matches;

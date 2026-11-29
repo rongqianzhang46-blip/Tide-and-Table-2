@@ -11,3 +11,8 @@
         Header set X-Frame-Options "DENY"
     </Files>
 </IfModule>
+
+# Keep machine-specific credentials inaccessible through HTTP.
+<Files "database.local.php">
+    Require all denied
+</Files>

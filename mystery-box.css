@@ -17,7 +17,7 @@
 /* The illustration has generous internal bounds; only particles are clipped. */
 .mystery-scene{position:relative;width:100%;max-width:470px;aspect-ratio:520/460;margin:auto;display:grid;place-items:center;isolation:isolate;overflow:visible}
 .mystery-scene::before{content:"";position:absolute;inset:9% 3% 12%;border-radius:50%;border:1px solid #8ebeb43d;background:radial-gradient(ellipse at 50% 47%,#fafff594,#c9e7df38 60%,transparent 73%);z-index:-1}
-.mystery-scene::after{content:"";position:absolute;inset:5% -1% 8%;border:1px dashed #8ebeb42e;border-radius:50%;z-index:-1;pointer-events:none}
+.mystery-scene::after{content:"";position:absolute;inset:5% 0 8%;border:1px dashed #8ebeb42e;border-radius:50%;z-index:-1;pointer-events:none}
 .mystery-scene-caption{position:absolute;bottom:1.5%;left:0;width:100%;text-align:center;font-size:14px;letter-spacing:1px;color:#658982;pointer-events:none}
 .mystery-chest{position:relative;z-index:2;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:32px;animation:chest-float 5s ease-in-out infinite;transform-origin:50% 75%;-webkit-tap-highlight-color:transparent}
 .mystery-chest>svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 10px #164b6914)}
